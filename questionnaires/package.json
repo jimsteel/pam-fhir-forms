@@ -1,0 +1,7 @@
+{
+  "name": "pam-fhir-forms-questionnaires",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "python3 build.py && node assemble.mjs" },
+  "dependencies": { "@aehrc/sdc-assemble": "^2.0.0" }
+}

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>PAM outcomes — launching</title>
+<script src="https://cdn.jsdelivr.net/npm/fhirclient@2.6.3/build/fhir-client.min.js"></script></head>
+<body>
+<p>Launching…</p>
+<script>
+  // Register this app in the sandbox with launch URI .../pam-dashboard/launch.html and redirect URI .../pam-dashboard/
+  const CLIENT_ID = '1059b2df-b988-4f86-a187-f995318a567c';
+  FHIR.oauth2.authorize({
+    clientId: CLIENT_ID,
+    // A dashboard is about a population, so it asks for user-level read access (SMART v1 scopes for Meld)
+    // 'launch' only for an EHR launch (with a launch parameter); a launch without a patient may be standalone
+    scope: (new URLSearchParams(location.search).has('launch') ? 'launch ' : '') + 'openid fhirUser online_access user/*.read',
+    redirectUri: './'
+  });
+</script>
+</body>
+</html>

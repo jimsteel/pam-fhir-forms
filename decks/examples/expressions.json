@@ -1,0 +1,230 @@
+[
+  {
+    "id": "query-latest-hb",
+    "expression": "Observation?code=http://loinc.org|718-7&patient={{%patient.id}}&_sort=-date&_count=1",
+    "context": "query:open",
+    "expected": ["Observation/pam-demo-hb-2"],
+    "inForm": { "file": "pathology-walkthrough.json", "text": "Observation?code=http://loinc.org|718-7&patient={{%patient.id}}&_sort=-date&_count=1" }
+  },
+  {
+    "id": "query-latest-ferritin",
+    "expression": "Observation?code=http://loinc.org|2276-4&patient={{%patient.id}}&_sort=-date&_count=1",
+    "context": "query:open",
+    "expected": ["Observation/pam-demo-ferritin-1"],
+    "inForm": { "file": "pathology-walkthrough.json", "text": "Observation?code=http://loinc.org|2276-4&patient={{%patient.id}}&_sort=-date&_count=1" }
+  },
+  {
+    "id": "query-patient-hb",
+    "expression": "Observation?code=http://loinc.org%7C718-7&patient=${client.patient.id}&_sort=-date",
+    "context": "query:open",
+    "expected": ["Observation/pam-demo-hb-2", "Observation/pam-demo-hb-1"]
+  },
+  {
+    "id": "url-patient-hb",
+    "expression": "https://gw.interop.community/QHConnectathon2026/open/Observation?code=http://loinc.org%7C718-7&patient=pam-demo&_sort=-date&_format=json",
+    "context": "query:open",
+    "expected": ["Observation/pam-demo-hb-2", "Observation/pam-demo-hb-1"]
+  },
+  {
+    "id": "url-latest-hb",
+    "expression": "https://gw.interop.community/QHConnectathon2026/open/Observation?code=http://loinc.org%7C718-7&patient=pam-demo&_sort=-date&_count=1&_format=json",
+    "context": "query:open",
+    "expected": ["Observation/pam-demo-hb-2"]
+  },
+  {
+    "id": "fp-entry-resource",
+    "expression": "entry.resource",
+    "context": "bundle:query-latest-hb",
+    "expected": [
+      {
+        "resourceType": "Observation",
+        "id": "pam-demo-hb-2",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ],
+            "text": "Laboratory"
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "718-7",
+              "display": "Hemoglobin [Mass/volume] in Blood"
+            }
+          ],
+          "text": "Hemoglobin [Mass/volume] in Blood"
+        },
+        "subject": { "reference": "Patient/pam-demo" },
+        "effectiveDateTime": "2026-10-14T08:45:00+10:00",
+        "valueQuantity": {
+          "value": 104,
+          "unit": "g/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "g/L"
+        }
+      }
+    ]
+  },
+  {
+    "id": "fp-value",
+    "expression": "entry.resource.value",
+    "context": "bundle:query-latest-hb",
+    "expected": [
+      { "value": 104, "unit": "g/L", "system": "http://unitsofmeasure.org", "code": "g/L" }
+    ]
+  },
+  {
+    "id": "fp-value-value",
+    "expression": "entry.resource.value.value",
+    "context": "bundle:query-latest-hb",
+    "expected": [104],
+    "inForm": { "file": "pathology-walkthrough.json", "text": "%latestHb.entry.resource.value.value" }
+  },
+  {
+    "id": "fp-hb-date",
+    "expression": "entry.resource.effective.toString().substring(0, 10)",
+    "context": "bundle:query-latest-hb",
+    "expected": ["2026-10-14"],
+    "inForm": { "file": "pathology-walkthrough.json", "text": "%latestHb.entry.resource.effective.toString().substring(0, 10)" }
+  },
+  {
+    "id": "fp-ferritin-value",
+    "expression": "entry.resource.value.value",
+    "context": "bundle:query-latest-ferritin",
+    "expected": [18],
+    "inForm": { "file": "pathology-walkthrough.json", "text": "%latestFerritin.entry.resource.value.value" }
+  },
+  {
+    "id": "ext-context",
+    "expression": "repeat(item).where(linkId='pam-ext')",
+    "context": "qr:resource",
+    "expected": [
+      {
+        "linkId": "pam-ext",
+        "text": "Results from an external lab",
+        "item": [
+          {
+            "linkId": "pam-ext-test",
+            "text": "Test",
+            "answer": [
+              {
+                "valueCoding": {
+                  "system": "http://loinc.org",
+                  "code": "718-7",
+                  "display": "Haemoglobin (Hb)"
+                }
+              }
+            ]
+          },
+          {
+            "linkId": "pam-ext-value",
+            "text": "Result",
+            "answer": [
+              {
+                "valueDecimal": 98
+              }
+            ]
+          },
+          {
+            "linkId": "pam-ext-date",
+            "text": "Collected",
+            "answer": [
+              {
+                "valueDate": "2026-10-27"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ext-code",
+    "expression": "item.where(linkId='pam-ext-test').answer.value",
+    "context": "qr:sample",
+    "expected": [
+      { "system": "http://loinc.org", "code": "718-7", "display": "Haemoglobin (Hb)" }
+    ]
+  },
+  {
+    "id": "ext-code-code",
+    "expression": "item.where(linkId='pam-ext-test').answer.value.code",
+    "context": "qr:sample",
+    "expected": ["718-7"],
+    "inForm": { "file": "pathology-walkthrough.json", "text": "item.where(linkId='pam-ext-test').answer.value.code" }
+  },
+  {
+    "id": "ext-code-text",
+    "expression": "item.where(linkId='pam-ext-test').answer.value.display",
+    "context": "qr:sample",
+    "expected": ["Haemoglobin (Hb)"],
+    "inForm": { "file": "pathology-walkthrough.json", "text": "item.where(linkId='pam-ext-test').answer.value.display" }
+  },
+  {
+    "id": "ext-value",
+    "expression": "item.where(linkId='pam-ext-value').answer.value",
+    "context": "qr:sample",
+    "expected": [98],
+    "inForm": { "file": "pathology-walkthrough.json", "text": "item.where(linkId='pam-ext-value').answer.value" }
+  },
+  {
+    "id": "ext-unit",
+    "expression": "iif(item.where(linkId='pam-ext-test').answer.value.code = '718-7', 'g/L', iif(item.where(linkId='pam-ext-test').answer.value.code = '2276-4', 'µg/L', iif(item.where(linkId='pam-ext-test').answer.value.code = '14801-5', '%', 'mg/L')))",
+    "context": "qr:sample",
+    "expected": ["g/L"],
+    "inForm": { "file": "pathology-walkthrough.json", "text": "iif(item.where(linkId='pam-ext-test').answer.value.code = '718-7', 'g/L', iif(item.where(linkId='pam-ext-test').answer.value.code = '2276-4', 'µg/L', iif(item.where(linkId='pam-ext-test').answer.value.code = '14801-5', '%', 'mg/L')))" }
+  },
+  {
+    "id": "ext-ucum-code",
+    "expression": "iif(item.where(linkId='pam-ext-test').answer.value.code = '718-7', 'g/L', iif(item.where(linkId='pam-ext-test').answer.value.code = '2276-4', 'ug/L', iif(item.where(linkId='pam-ext-test').answer.value.code = '14801-5', '%', 'mg/L')))",
+    "context": "qr:sample",
+    "expected": ["g/L"],
+    "inForm": { "file": "pathology-walkthrough.json", "text": "iif(item.where(linkId='pam-ext-test').answer.value.code = '718-7', 'g/L', iif(item.where(linkId='pam-ext-test').answer.value.code = '2276-4', 'ug/L', iif(item.where(linkId='pam-ext-test').answer.value.code = '14801-5', '%', 'mg/L')))" }
+  },
+  {
+    "id": "ext-date",
+    "expression": "item.where(linkId='pam-ext-date').answer.value.toString()",
+    "context": "qr:sample",
+    "expected": ["2026-10-27"],
+    "inForm": { "file": "pathology-walkthrough.json", "text": "item.where(linkId='pam-ext-date').answer.value.toString()" }
+  },
+  {
+    "id": "ext-subject",
+    "expression": "%resource.subject.reference",
+    "context": "qr:sample",
+    "expected": ["Patient/pam-demo"],
+    "inForm": { "file": "pathology-walkthrough.json", "text": "%resource.subject.reference" }
+  },
+  {
+    "id": "diagnosis-code",
+    "expression": "answer.value",
+    "context": "qr:item",
+    "qrItem": { "linkId": "pam-diagnosis", "text": "Diagnosis", "answer": [ { "valueCoding": { "system": "http://snomed.info/sct", "code": "87522002", "display": "Iron deficiency anaemia" } } ] },
+    "expected": [{ "system": "http://snomed.info/sct", "code": "87522002", "display": "Iron deficiency anaemia" }],
+    "inForm": { "file": "../../questionnaires/modules/pam-diagnosis.json", "text": "answer.value" }
+  },
+  {
+    "id": "diagnosis-code-before-fix",
+    "expression": "item.where(linkId='pam-diagnosis').answer.value",
+    "context": "qr:item",
+    "qrItem": { "linkId": "pam-diagnosis", "text": "Diagnosis", "answer": [ { "valueCoding": { "system": "http://snomed.info/sct", "code": "87522002", "display": "Iron deficiency anaemia" } } ] },
+    "expected": [],
+    "slides": false
+  },
+  {
+    "id": "calc-bmi",
+    "expression": "(%weightKg / ((%heightCm / 100).power(2))).round(1)",
+    "context": "vars",
+    "variables": { "weightKg": 71.4, "heightCm": 164 },
+    "expected": [26.5],
+    "inForm": { "file": "../../questionnaires/modules/pam-patient-details.json", "text": "(%weightKg / ((%heightCm / 100).power(2))).round(1)" }
+  }
+]

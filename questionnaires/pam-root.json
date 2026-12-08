@@ -1,0 +1,268 @@
+{
+  "resourceType": "Questionnaire",
+  "id": "pam",
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-assemble-expectation",
+      "valueCode": "assemble-root"
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-launchContext",
+      "extension": [
+        {
+          "url": "name",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/uv/sdc/CodeSystem/launchContext",
+            "code": "patient"
+          }
+        },
+        {
+          "url": "type",
+          "valueCode": "Patient"
+        }
+      ]
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/variable",
+      "valueExpression": {
+        "name": "sexCode",
+        "language": "text/fhirpath",
+        "expression": "%resource.repeat(item).where(linkId='pam-sex').answer.value.code"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/variable",
+      "valueExpression": {
+        "name": "dob",
+        "language": "text/fhirpath",
+        "expression": "%resource.repeat(item).where(linkId='pam-dob').answer.value"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/variable",
+      "valueExpression": {
+        "name": "heightCm",
+        "language": "text/fhirpath",
+        "expression": "%resource.repeat(item).where(linkId='pam-height').answer.value"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/variable",
+      "valueExpression": {
+        "name": "weightKg",
+        "language": "text/fhirpath",
+        "expression": "%resource.repeat(item).where(linkId='pam-weight').answer.value"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/variable",
+      "valueExpression": {
+        "name": "hb",
+        "language": "text/fhirpath",
+        "expression": "%resource.repeat(item).where(linkId='pam-hb').answer.value"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/variable",
+      "valueExpression": {
+        "name": "ferritin",
+        "language": "text/fhirpath",
+        "expression": "%resource.repeat(item).where(linkId='pam-ferritin').answer.value"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/variable",
+      "valueExpression": {
+        "name": "tsat",
+        "language": "text/fhirpath",
+        "expression": "%resource.repeat(item).where(linkId='pam-tsat').answer.value"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/variable",
+      "valueExpression": {
+        "name": "crp",
+        "language": "text/fhirpath",
+        "expression": "%resource.repeat(item).where(linkId='pam-crp').answer.value"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/variable",
+      "valueExpression": {
+        "name": "hbThreshold",
+        "language": "text/fhirpath",
+        "expression": "iif(%sexCode = 'male', 130, 120)"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/variable",
+      "valueExpression": {
+        "name": "actualHb",
+        "language": "text/fhirpath",
+        "expression": "%hb"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/variable",
+      "valueExpression": {
+        "name": "idealWeight",
+        "language": "text/fhirpath",
+        "expression": "iif(%sexCode = 'male', 50, 45.5) + 0.9 * (%heightCm - 152.4)"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/variable",
+      "valueExpression": {
+        "name": "weight",
+        "language": "text/fhirpath",
+        "expression": "iif(%weightKg < %idealWeight, %weightKg, %idealWeight)"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/variable",
+      "valueExpression": {
+        "name": "targetHb",
+        "language": "text/fhirpath",
+        "expression": "iif(%weight < 35, 130, 150)"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/variable",
+      "valueExpression": {
+        "name": "ironStores",
+        "language": "text/fhirpath",
+        "expression": "iif(%weight < 35, 15 * %weight, 500)"
+      }
+    }
+  ],
+  "url": "https://jimsteel.github.io/pam-fhir-forms/Questionnaire/pam",
+  "version": "0.1.0",
+  "name": "PreoperativeAnaemiaManagement",
+  "title": "Preoperative Anaemia Management (connectathon starter)",
+  "status": "draft",
+  "experimental": true,
+  "date": "2026-10-06",
+  "publisher": "FHIR in Queensland Health Connectathon — Track 1 (synthetic demo, not for clinical use)",
+  "description": "Starter form for track 1: a few working items per module, with scaffolding for the rest.",
+  "item": [
+    {
+      "linkId": "pam-tabs",
+      "text": "Preoperative anaemia management",
+      "type": "group",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/questionnaire-item-control",
+                "code": "tab-container"
+              }
+            ]
+          }
+        }
+      ],
+      "item": [
+        {
+          "linkId": "pam-sub-patient-details",
+          "type": "display",
+          "text": "PAM module — Patient details",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-subQuestionnaire",
+              "valueCanonical": "https://jimsteel.github.io/pam-fhir-forms/Questionnaire/pam-patient-details|0.1.0"
+            }
+          ]
+        },
+        {
+          "linkId": "pam-sub-gp-details",
+          "type": "display",
+          "text": "PAM module — GP details",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-subQuestionnaire",
+              "valueCanonical": "https://jimsteel.github.io/pam-fhir-forms/Questionnaire/pam-gp-details|0.1.0"
+            }
+          ]
+        },
+        {
+          "linkId": "pam-sub-proposed-surgery",
+          "type": "display",
+          "text": "PAM module — Proposed surgery",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-subQuestionnaire",
+              "valueCanonical": "https://jimsteel.github.io/pam-fhir-forms/Questionnaire/pam-proposed-surgery|0.1.0"
+            }
+          ]
+        },
+        {
+          "linkId": "pam-sub-history",
+          "type": "display",
+          "text": "PAM module — Past medical and surgical history",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-subQuestionnaire",
+              "valueCanonical": "https://jimsteel.github.io/pam-fhir-forms/Questionnaire/pam-history|0.1.0"
+            }
+          ]
+        },
+        {
+          "linkId": "pam-sub-pathology",
+          "type": "display",
+          "text": "PAM module — Pathology results",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-subQuestionnaire",
+              "valueCanonical": "https://jimsteel.github.io/pam-fhir-forms/Questionnaire/pam-pathology|0.1.0"
+            }
+          ]
+        },
+        {
+          "linkId": "pam-sub-diagnosis",
+          "type": "display",
+          "text": "PAM module — Diagnosis",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-subQuestionnaire",
+              "valueCanonical": "https://jimsteel.github.io/pam-fhir-forms/Questionnaire/pam-diagnosis|0.1.0"
+            }
+          ]
+        },
+        {
+          "linkId": "pam-sub-treatment",
+          "type": "display",
+          "text": "PAM module — Treatment and iron dose",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-subQuestionnaire",
+              "valueCanonical": "https://jimsteel.github.io/pam-fhir-forms/Questionnaire/pam-treatment|0.1.0"
+            }
+          ]
+        },
+        {
+          "linkId": "pam-sub-education",
+          "type": "display",
+          "text": "PAM module — Patient education",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-subQuestionnaire",
+              "valueCanonical": "https://jimsteel.github.io/pam-fhir-forms/Questionnaire/pam-education|0.1.0"
+            }
+          ]
+        },
+        {
+          "linkId": "pam-sub-follow-up",
+          "type": "display",
+          "text": "PAM module — Follow-up and status",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-subQuestionnaire",
+              "valueCanonical": "https://jimsteel.github.io/pam-fhir-forms/Questionnaire/pam-follow-up|0.1.0"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

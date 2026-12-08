@@ -1,0 +1,226 @@
+diff --git a/apps/smart-forms-app/index.html b/apps/smart-forms-app/index.html
+index 487110a..b98499c 100644
+--- a/apps/smart-forms-app/index.html
++++ b/apps/smart-forms-app/index.html
+@@ -12,6 +12,26 @@
+     <!-- Inter font -->
+     <link rel="preconnect" href="https://rsms.me/" />
+     <link rel="stylesheet" crossorigin="anonymous" href="https://rsms.me/inter/inter.css" />
++    <script>
++      // Some FHIR gateways (e.g. Meld) reject a raw '|' in the query string with a 400 that has no
++      // CORS headers. Browsers don't encode '|', so encode it for every request (token|system, url|version).
++      (function () {
++        var originalFetch = window.fetch.bind(window);
++        function encodePipes(url) {
++          var q = url.indexOf('?');
++          return q !== -1 && url.indexOf('|', q) !== -1 ? url.slice(0, q) + url.slice(q).replace(/\|/g, '%7C') : url;
++        }
++        window.fetch = function (input, init) {
++          if (input instanceof Request) {
++            var url = encodePipes(input.url);
++            if (url !== input.url) input = new Request(url, input);
++          } else {
++            input = encodePipes(String(input));
++          }
++          return originalFetch(input, init);
++        };
++      })();
++    </script>
+   </head>
+   <body>
+     <div id="root"></div>
+diff --git a/apps/smart-forms-app/src/api/headers.ts b/apps/smart-forms-app/src/api/headers.ts
+index 04b6fc2..b495010 100644
+--- a/apps/smart-forms-app/src/api/headers.ts
++++ b/apps/smart-forms-app/src/api/headers.ts
+@@ -1,5 +1,5 @@
+ export const HEADERS = {
+-  'Cache-Control': 'no-cache',
++  // 'Cache-Control' removed: Meld's CORS policy doesn't allow it, so every preflight failed
+   'Content-Type': 'application/fhir+json;charset=utf-8',
+   Accept: 'application/json;charset=utf-8'
+ };
+diff --git a/apps/smart-forms-app/src/features/configChecker/utils/config.ts b/apps/smart-forms-app/src/features/configChecker/utils/config.ts
+index 01a1e93..4d2cc9d 100644
+--- a/apps/smart-forms-app/src/features/configChecker/utils/config.ts
++++ b/apps/smart-forms-app/src/features/configChecker/utils/config.ts
+@@ -39,6 +39,14 @@ export interface ConfigFile {
+   // }
+   registeredClientIdsUrl: string | null;
+ 
++  // Optional: canonical URL of a Questionnaire to open at launch when the EHR does not supply one
++  // in fhirContext (e.g. servers without launch/questionnaire). A ?questionnaire= launch parameter overrides it.
++  launchQuestionnaire?: string;
++
++  // Optional: when a questionnaire is supplied at launch, open a new (pre-populated) response straight away
++  // instead of the existing responses page.
++  openNewResponseOnLaunch?: boolean;
++
+   // Controls whether developer-focused messages are shown.
+   // Set to false for clinical/production deployments to hide technical messages.
+   // Defaults to true if not specified (shows messages for backward compatibility).
+@@ -108,7 +116,7 @@ export function isValidRegisteredClientIds(value: unknown): value is Record<stri
+ }
+ 
+ export async function loadConfigFile(): Promise<ConfigFile> {
+-  const response = await fetch('/config.json');
++  const response = await fetch(import.meta.env.BASE_URL + 'config.json');
+ 
+   if (!response.ok) {
+     throw new Error('Failed to load config.json. It might be missing or malformed.');
+diff --git a/apps/smart-forms-app/src/features/smartAppLaunch/components/Authorisation.tsx b/apps/smart-forms-app/src/features/smartAppLaunch/components/Authorisation.tsx
+index 1a2e7c1..bfa3e31 100644
+--- a/apps/smart-forms-app/src/features/smartAppLaunch/components/Authorisation.tsx
++++ b/apps/smart-forms-app/src/features/smartAppLaunch/components/Authorisation.tsx
+@@ -119,7 +119,15 @@ function Authorisation() {
+ 
+           // Read FhirContext from the token response
+           const tokenResponse = client.state.tokenResponse as tokenResponseCustomised;
+-          const fhirContext = tokenResponse?.fhirContext ?? null;
++          // Sandboxes with "custom context" (e.g. Meld) pass values as strings: accept fhirContext as a JSON string
++          let fhirContext = tokenResponse?.fhirContext ?? null;
++          if (typeof fhirContext === 'string') {
++            try {
++              fhirContext = JSON.parse(fhirContext);
++            } catch {
++              fhirContext = null;
++            }
++          }
+           if (fhirContext) {
+             setFhirContext(fhirContext);
+           }
+@@ -137,7 +145,25 @@ function Authorisation() {
+ 
+           // Get Questionnaire context from fhirContext array
+           // the set questionnaire launch context if available
+-          const questionnaireReferences = getQuestionnaireReferences(fhirContext ?? []);
++          let questionnaireReferences = getQuestionnaireReferences(fhirContext ?? []);
++          // Fallbacks, in order: a "questionnaire" custom-context value in the token response,
++          // ?questionnaire= on the launch URL, then config.json
++          const tokenQuestionnaire = (tokenResponse as Record<string, unknown> | undefined)?.[
++            'questionnaire'
++          ];
++          const fallbackQuestionnaire =
++            (typeof tokenQuestionnaire === 'string' && tokenQuestionnaire) ||
++            sessionStorage.getItem('launchQuestionnaire') ||
++            config.launchQuestionnaire;
++          if (questionnaireReferences.length === 0 && fallbackQuestionnaire) {
++            questionnaireReferences = [
++              {
++                role: 'http://ns.electronichealth.net.au/smart/role/new',
++                type: 'Questionnaire',
++                canonical: fallbackQuestionnaire
++              }
++            ];
++          }
+           if (questionnaireReferences.length > 0) {
+             readQuestionnaireContext(client, questionnaireReferences, config.formsServerUrl)
+               .then((response) => {
+@@ -201,7 +227,7 @@ function Authorisation() {
+             error.message.includes("No 'state' parameter found") ||
+             error.message.includes('No state found')
+           ) {
+-            if (!window.location.pathname.startsWith('/launch')) {
++            if (!window.location.pathname.startsWith(import.meta.env.BASE_URL + 'launch')) {
+               enqueueSnackbar('Intending to launch from a CMS? Try it out here!', {
+                 action: <GoToTestLauncher />,
+                 autoHideDuration: 7500,
+diff --git a/apps/smart-forms-app/src/features/smartAppLaunch/components/Launch.tsx b/apps/smart-forms-app/src/features/smartAppLaunch/components/Launch.tsx
+index f9bfd5f..21a377e 100644
+--- a/apps/smart-forms-app/src/features/smartAppLaunch/components/Launch.tsx
++++ b/apps/smart-forms-app/src/features/smartAppLaunch/components/Launch.tsx
+@@ -35,6 +35,12 @@ function Launch() {
+   const [searchParams] = useSearchParams();
+   const iss = searchParams.get('iss');
+   const launch = searchParams.get('launch');
++  const questionnaireParam = searchParams.get('questionnaire');
++  if (questionnaireParam) {
++    sessionStorage.setItem('launchQuestionnaire', questionnaireParam);
++  } else if (iss && launch) {
++    sessionStorage.removeItem('launchQuestionnaire');
++  }
+ 
+   // Get clientId from path params (if exists)
+   const { clientId: clientIdFromPath } = useParams();
+@@ -61,7 +67,7 @@ function Launch() {
+         iss,
+         clientId: currentClientId,
+         scope: launchScopes,
+-        redirectUri: window.location.origin
++        redirectUri: window.location.origin + import.meta.env.BASE_URL
+       })
+       .catch((err) => {
+         console.error(err);
+diff --git a/apps/smart-forms-app/src/features/smartAppLaunch/hooks/useAuthRedirectHook.ts b/apps/smart-forms-app/src/features/smartAppLaunch/hooks/useAuthRedirectHook.ts
+index 4fb2df2..6320ecd 100644
+--- a/apps/smart-forms-app/src/features/smartAppLaunch/hooks/useAuthRedirectHook.ts
++++ b/apps/smart-forms-app/src/features/smartAppLaunch/hooks/useAuthRedirectHook.ts
+@@ -15,12 +15,17 @@
+  * limitations under the License.
+  */
+ 
+-import { useEffect } from 'react';
++import { useContext, useEffect } from 'react';
+ import { useNavigate } from 'react-router-dom';
+ import type { AuthState } from '../interfaces/authorisation.interface.ts';
++import useSmartClient from '../../../hooks/useSmartClient.ts';
++import { resetAndBuildForm } from '../../../utils/manageForm.ts';
++import { ConfigContext } from '../../configChecker/contexts/ConfigContext.tsx';
+ 
+ function useAuthRedirectHook(authState: AuthState) {
+   const navigate = useNavigate();
++  const { launchQuestionnaire } = useSmartClient();
++  const { config } = useContext(ConfigContext);
+ 
+   const authIsSuccessful =
+     authState.hasClient &&
+@@ -32,12 +37,18 @@ function useAuthRedirectHook(authState: AuthState) {
+ 
+   useEffect(() => {
+     if (authIsSuccessful) {
+-      if (questionnaireContextExist) {
++      if (questionnaireContextExist && config.openNewResponseOnLaunch && launchQuestionnaire) {
++        resetAndBuildForm(
++          { questionnaire: launchQuestionnaire, terminologyServerUrl: config.terminologyServerUrl },
++          true
++        ).then(() => navigate('/renderer'));
++      } else if (questionnaireContextExist) {
+         navigate('/dashboard/existing');
+       } else {
+         navigate('/dashboard/questionnaires');
+       }
+     }
++    // eslint-disable-next-line react-hooks/exhaustive-deps
+   }, [navigate, authIsSuccessful, questionnaireContextExist]);
+ }
+ 
+diff --git a/apps/smart-forms-app/src/router/Router.tsx b/apps/smart-forms-app/src/router/Router.tsx
+index dc36440..c8db4a0 100644
+--- a/apps/smart-forms-app/src/router/Router.tsx
++++ b/apps/smart-forms-app/src/router/Router.tsx
+@@ -81,7 +81,7 @@ export default function Router() {
+       path: '*',
+       element: <NotFound />
+     }
+-  ]);
++  ], { basename: import.meta.env.BASE_URL });
+ 
+   return <RouterProvider router={router} />;
+ }
+diff --git a/apps/smart-forms-app/vite.config.ts b/apps/smart-forms-app/vite.config.ts
+index e88ad23..55cb5f5 100644
+--- a/apps/smart-forms-app/vite.config.ts
++++ b/apps/smart-forms-app/vite.config.ts
+@@ -9,8 +9,12 @@ export default ({ mode }) => {
+   process.env = { ...process.env, ...loadEnv(mode, process.cwd()) };
+ 
+   return defineConfig({
++    // Serve from a sub-path (e.g. GitHub Pages) by setting SF_BASE_PATH=/repo/smart-forms/
++    base: process.env.SF_BASE_PATH ?? '/',
+     plugins: [react(), svgr()],
+     define: {
++      // Make fhirclient use window.fetch (so the '|'-encoding wrapper in index.html applies)
++      FHIRCLIENT_PURE: 'true',
+       RENDERER_VERSION: JSON.stringify(packageJson.dependencies['@aehrc/smart-forms-renderer']),
+       POPULATE_VERSION: JSON.stringify(packageJson.dependencies['@aehrc/sdc-populate']),
+       TEMPLATE_EXTRACT_VERSION: JSON.stringify(

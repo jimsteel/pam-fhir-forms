@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>PAM headline numbers — launching</title>
+<script src="https://cdn.jsdelivr.net/npm/fhirclient@2.6.3/build/fhir-client.min.js"></script></head>
+<body>
+<p>Launching…</p>
+<script>
+  // Register with launch URI .../B3-kpi-tiles/launch.html and redirect URI .../B3-kpi-tiles/ (see README)
+  const CLIENT_ID = 'b514aef8-4ad9-47c3-8a13-5191c2f3e056';
+  FHIR.oauth2.authorize({
+    clientId: CLIENT_ID,
+    // A population view: user-level read access (SMART v1 scopes for Meld); 'launch' only for an EHR launch
+    scope: (new URLSearchParams(location.search).has('launch') ? 'launch ' : '') + 'openid fhirUser online_access user/*.read',
+    redirectUri: './'
+  });
+</script>
+</body>
+</html>
