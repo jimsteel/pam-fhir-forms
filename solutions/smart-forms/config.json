@@ -1,0 +1,9 @@
+{
+  "terminologyServerUrl": "https://r4.ontoserver.csiro.au/fhir",
+  "formsServerUrl": "https://gw.interop.community/QHConnectathon2026/open",
+  "defaultClientId": "6c342842-1df8-4b7b-ad7d-8cd3207b77d2",
+  "launchScopes": "launch openid fhirUser online_access patient/*.read patient/*.write user/*.read",
+  "registeredClientIdsUrl": null,
+  "launchQuestionnaire": "https://jimsteel.github.io/pam-fhir-forms/solutions/Questionnaire/pam-root|0.2.0-assembled",
+  "openNewResponseOnLaunch": true
+}
