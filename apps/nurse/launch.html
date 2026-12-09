@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Launching</title>
+<link rel="icon" href="data:,">
+<script src="https://cdn.jsdelivr.net/npm/fhirclient@2.6.3/build/fhir-client.min.js"></script>
+<script src="config.js"></script></head>
+<body style="font-family: system-ui, sans-serif; padding: 24px;">
+<p id="msg">Launching…</p>
+<script>
+  // Register this app in Meld with launch URI .../nurse/launch.html and redirect URI .../nurse/ (trailing slash)
+  const cfg = window.NURSE_CONFIG;
+  if (!cfg.clientId || cfg.clientId === 'PUT-YOUR-CLIENT-ID-HERE') {
+    document.getElementById('msg').textContent = 'No client ID yet: register the app in Meld and put its client ID in config.js.';
+  } else {
+    FHIR.oauth2.authorize({
+      clientId: cfg.clientId,
+      // 'launch' only for an EHR launch (with a launch parameter). SMART v1 scopes: Meld supports no v2 scopes.
+      scope: (new URLSearchParams(location.search).has('launch') ? 'launch ' : '') + cfg.scope,
+      redirectUri: './',
+    });
+  }
+</script>
+</body>
+</html>

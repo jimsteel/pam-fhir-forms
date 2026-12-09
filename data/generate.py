@@ -129,6 +129,7 @@ span = (LAST_REFERRAL - FIRST_REFERRAL).days
 profiles = ["ida"] * 22 + ["id"] * 6 + ["acd"] * 5 + ["none"] * 7
 rng.shuffle(profiles)
 used_names = set()
+cohort = []  # per-patient state for the GP pass below
 
 for n in range(1, N_PATIENTS + 1):
     pid = f"pam-{n:03d}"
@@ -271,6 +272,9 @@ for n in range(1, N_PATIENTS + 1):
         "referralRequest": [referral_sr], "careManager": nurses[n % 3],
     })
 
+    cohort.append({"pid": pid, "n": n, "patient": patient, "episode": episode, "status": status, "end": end,
+                   "profile": profile, "treated": treated, "surgery": surgery_date, "nurse": nurses[n % 3]})
+
     # Follow-up task for patients still being managed
     if status == "active":
         due = max(recheck, TODAY + timedelta(days=rng.randint(1, 14)))
@@ -281,6 +285,72 @@ for n in range(1, N_PATIENTS + 1):
             "authoredOn": referral.isoformat(),
             "restriction": {"period": {"end": due.isoformat()}},
         })
+
+# --- General practice -------------------------------------------------------------------------
+# Added after the hospital data, with its own RNG, so every value above is unchanged (diff_bundles.py).
+# Each patient's GP is a PractitionerRole (GP at a practice), as the A2 GP details form expects; GPs own
+# the follow-ups that fall to general practice, so the nurse's worklist shows who is doing what and a
+# practice can list its own patients and tasks.
+
+PRACTICES = [  # (id suffix, name, suburb, postcode): fictional practices
+    ("wattle", "Wattle Street General Practice (synthetic)", "Kedron", "4031"),
+    ("bayview", "Bayview Family Medical (synthetic)", "Nundah", "4012"),
+    ("ridgeline", "Ridgeline Doctors (synthetic)", "Aspley", "4034"),
+]
+GPS = [  # (practice, given, family)
+    ("wattle", "Nadia", "Okafor"), ("wattle", "Liam", "Brennan"),
+    ("bayview", "Rosa", "Delgado"), ("bayview", "Kenji", "Watanabe"),
+    ("ridgeline", "Fatima", "Siddiqui"), ("ridgeline", "Owen", "Gallagher"),
+]
+practices = {}
+for key, name, suburb, postcode in PRACTICES:
+    practices[key] = add({
+        "resourceType": "Organization", "id": f"pam-practice-{key}", "name": name,
+        "type": [coding("http://terminology.hl7.org/CodeSystem/organization-type", "prov", "Healthcare Provider")],
+        "address": [{"use": "work", "city": suburb, "state": "QLD", "postalCode": postcode, "country": "AU"}],
+    })
+gp_roles = []
+for i, (key, given, family) in enumerate(GPS, 1):
+    gp = practitioner(f"pam-gp-{i}", given, family, "Dr")
+    gp_roles.append((add({
+        "resourceType": "PractitionerRole", "id": f"pam-gp-{i}-role", "active": True,
+        "practitioner": gp | {"display": f"Dr {given} {family}"},
+        "organization": practices[key] | {"display": dict((k, nm) for k, nm, _, _ in PRACTICES)[key]},
+        "code": [coding(SCT, "62247001", "General practitioner")],
+        # Clearly fake Medicare provider numbers (real ones never start with 0); phones in the range reserved for fiction
+        "identifier": [{"type": coding("http://terminology.hl7.org.au/CodeSystem/v2-0203", "UPIN", "Medicare Provider Number"),
+                        "system": "http://ns.electronichealth.net.au/id/medicare-provider-number", "value": f"0{i:05d}{chr(64 + i)}X"}],
+        "telecom": [{"system": "phone", "value": f"07 5550 01{i:02d}", "use": "work"}],
+    }), gp, f"Dr {given} {family}"))
+
+GP_TASK = {  # what general practice is asked to do, by where the patient is in the pathway
+    "after": ("gp-recheck", "Recheck FBC and iron studies 3 months after surgery"),
+    "before": ("gp-review", "Review blood management plan and Hb before surgery"),
+    "acd": ("gp-chronic", "Review chronic disease contributing to anaemia"),
+}
+for c in cohort:
+    grng = random.Random(f"gp-{c['pid']}")
+    if c["n"] % 13 == 0:  # a few patients without a GP on record (A2's "add" path)
+        continue
+    role, gp, gp_name = gp_roles[grng.randrange(len(gp_roles))]
+    c["patient_resource"] = next(e["resource"] for e in entries if e["resource"]["resourceType"] == "Patient" and e["resource"]["id"] == c["pid"])
+    c["patient_resource"]["generalPractitioner"] = [role | {"display": gp_name}]
+    if c["status"] == "active":
+        kind, due = "before", c["surgery"] - timedelta(days=grng.randint(5, 10))
+    elif c["treated"]:
+        kind, due = "after", c["surgery"] + timedelta(days=90)
+    elif c["profile"] == "acd":
+        kind, due = "acd", c["end"] + timedelta(days=grng.randint(21, 42))
+    else:
+        continue
+    code, text = GP_TASK[kind]
+    authored = c["end"] or (TODAY - timedelta(days=grng.randint(1, 10)))
+    add({
+        "resourceType": "Task", "id": f"{c['pid']}-gp", "status": "completed" if due < TODAY - timedelta(days=30) else "requested",
+        "intent": "order", "code": local("task-type", code, text),
+        "focus": c["episode"], "for": c["patient"], "requester": c["nurse"], "owner": gp,
+        "authoredOn": authored.isoformat(), "restriction": {"period": {"end": due.isoformat()}},
+    })
 
 au_core_upgrade(entries)
 bundle = {"resourceType": "Bundle", "type": "transaction", "entry": entries}

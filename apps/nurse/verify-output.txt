@@ -1,0 +1,157 @@
+== Worklist: apps/nurse vs solutions/B2-worklist
+PASS  [2026-10-06] tiles
+PASS  [2026-10-06] rows (patients, order, surgery, labs, due badges): 8 rows
+PASS  [2026-10-06] patient order (ids)
+PASS  [2026-10-06] other open follow-ups table
+PASS  [2026-10-06] care manager options
+PASS  [2026-10-06] status line
+PASS  [2026-10-06] filtered: due within 7 days, sorted by due (1 rows)
+PASS  [2026-10-06] filtered: care manager pam-nurse-1 (2 rows)
+PASS  [2026-10-06] next follow-up owners vs plain FHIR reads (1 GP-owned, 7 team-owned)
+PASS  [2026-10-06] at least one next follow-up is GP-owned
+PASS  [2026-10-28] tiles
+PASS  [2026-10-28] rows (patients, order, surgery, labs, due badges): 8 rows
+PASS  [2026-10-28] patient order (ids)
+PASS  [2026-10-28] other open follow-ups table
+PASS  [2026-10-28] care manager options
+PASS  [2026-10-28] status line
+PASS  [2026-10-28] filtered: due within 7 days, sorted by due (7 rows)
+PASS  [2026-10-28] filtered: care manager pam-nurse-1 (2 rows)
+PASS  [2026-10-28] next follow-up owners vs plain FHIR reads (1 GP-owned, 7 team-owned)
+PASS  [2026-10-28] at least one next follow-up is GP-owned
+== Patient summary: apps/nurse #patient/<id> vs solutions/B1-patient-summary
+PASS  pam-demo exists on the server
+      (B1 URL after its no-login redirect: /solutions/B1-patient-summary/?state=0rahd7dmWmvkvguV)
+PASS  pam-demo: summary loaded
+PASS  pam-demo: who
+PASS  pam-demo: t-pathway = "Iron deficiency anaemia: iron replacement pathway"
+PASS  pam-demo: t-days = "3"
+PASS  pam-demo: t-surgery
+PASS  pam-demo: t-episode = "–"
+PASS  pam-demo: t-episode-d
+PASS  pam-demo: t-treat = "1"
+PASS  pam-demo: t-treat-d
+PASS  pam-demo: hb-sub
+PASS  pam-demo: labs
+PASS  pam-demo: classes
+PASS  pam-demo: treatments
+PASS  pam-demo: other
+PASS  pam-demo: source
+PASS  pam-demo: FHIR queries panel lists the owner queries
+PASS  pam-demo: FHIR queries panel (less the owner queries)
+PASS  pam-demo: open follow-up owners vs plain FHIR reads (4)
+PASS  pam-demo: chart data (Hb, ferritin points, markers)
+PASS  pam-001: summary loaded
+PASS  pam-001: who
+PASS  pam-001: t-pathway = "No anaemia or iron deficiency: can be cleared"
+PASS  pam-001: t-days = "372 days ago"
+PASS  pam-001: t-surgery
+PASS  pam-001: t-episode = "33 days"
+PASS  pam-001: t-episode-d
+PASS  pam-001: t-treat = "1"
+PASS  pam-001: t-treat-d
+PASS  pam-001: hb-sub
+PASS  pam-001: labs
+PASS  pam-001: classes
+PASS  pam-001: treatments
+PASS  pam-001: other
+PASS  pam-001: source
+PASS  pam-001: FHIR queries panel lists the owner queries
+PASS  pam-001: FHIR queries panel (less the owner queries)
+PASS  pam-001: open follow-up owners vs plain FHIR reads (0)
+PASS  pam-001: chart data (Hb, ferritin points, markers)
+PASS  pam-004: summary loaded
+PASS  pam-004: who
+PASS  pam-004: t-pathway = "No anaemia or iron deficiency: can be cleared"
+PASS  pam-004: t-days = "335 days ago"
+PASS  pam-004: t-surgery
+PASS  pam-004: t-episode = "3 days"
+PASS  pam-004: t-episode-d
+PASS  pam-004: t-treat = "0"
+PASS  pam-004: t-treat-d
+PASS  pam-004: hb-sub
+PASS  pam-004: labs
+PASS  pam-004: classes
+PASS  pam-004: treatments
+PASS  pam-004: other
+PASS  pam-004: source
+PASS  pam-004: FHIR queries panel lists the owner queries
+PASS  pam-004: FHIR queries panel (less the owner queries)
+PASS  pam-004: open follow-up owners vs plain FHIR reads (0)
+PASS  pam-004: chart data (Hb, ferritin points, markers)
+PASS  pam-008: summary loaded
+PASS  pam-008: who
+PASS  pam-008: t-pathway = "Iron deficiency anaemia: iron replacement pathway"
+PASS  pam-008: t-days = "232 days ago"
+PASS  pam-008: t-surgery
+PASS  pam-008: t-episode = "40 days"
+PASS  pam-008: t-episode-d
+PASS  pam-008: t-treat = "0"
+PASS  pam-008: t-treat-d
+PASS  pam-008: hb-sub
+PASS  pam-008: labs
+PASS  pam-008: classes
+PASS  pam-008: treatments
+PASS  pam-008: other
+PASS  pam-008: source
+PASS  pam-008: FHIR queries panel lists the owner queries
+PASS  pam-008: FHIR queries panel (less the owner queries)
+PASS  pam-008: open follow-up owners vs plain FHIR reads (0)
+PASS  pam-008: chart data (Hb, ferritin points, markers)
+PASS  pam-012: summary loaded
+PASS  pam-012: who
+PASS  pam-012: t-pathway = "Anaemia without iron deficiency: investigate other causes"
+PASS  pam-012: t-days = "39 days ago"
+PASS  pam-012: t-surgery
+PASS  pam-012: t-episode = "48 days"
+PASS  pam-012: t-episode-d
+PASS  pam-012: t-treat = "1"
+PASS  pam-012: t-treat-d
+PASS  pam-012: hb-sub
+PASS  pam-012: labs
+PASS  pam-012: classes
+PASS  pam-012: treatments
+PASS  pam-012: other
+PASS  pam-012: source
+PASS  pam-012: FHIR queries panel lists the owner queries
+PASS  pam-012: FHIR queries panel (less the owner queries)
+PASS  pam-012: open follow-up owners vs plain FHIR reads (1)
+PASS  pam-012: chart data (Hb, ferritin points, markers)
+PASS  pam-034: summary loaded
+PASS  pam-034: who
+PASS  pam-034: t-pathway = "Iron deficiency anaemia: iron replacement pathway"
+PASS  pam-034: t-days = "57"
+PASS  pam-034: t-surgery
+PASS  pam-034: t-episode = "25 days"
+PASS  pam-034: t-episode-d
+PASS  pam-034: t-treat = "4"
+PASS  pam-034: t-treat-d
+PASS  pam-034: hb-sub
+PASS  pam-034: labs
+PASS  pam-034: classes
+PASS  pam-034: treatments
+PASS  pam-034: other
+PASS  pam-034: source
+PASS  pam-034: FHIR queries panel lists the owner queries
+PASS  pam-034: FHIR queries panel (less the owner queries)
+PASS  pam-034: a GP-owned follow-up is shown as such: [" · Priya Rao"," · Dr Liam Brennan (GP)"]
+PASS  pam-034: open follow-up owners vs plain FHIR reads (2)
+PASS  pam-034: chart data (Hb, ferritin points, markers)
+== Navigation
+PASS  no hash: worklist shown, summary hidden
+PASS  click row link -> summary of pam-040  {"worklist":false,"patient":true,"hash":"#patient/pam-040"}
+PASS  summary header names pam-040
+PASS  "← Worklist" link visible
+PASS  "← Worklist" returns to the worklist  {"worklist":true,"patient":false,"hash":""}
+PASS  browser back -> the summary again
+PASS  browser back again -> the worklist  {"worklist":true,"patient":false,"hash":""}
+PASS  click elsewhere in a row -> summary of pam-038
+PASS  ?server=…&patientId=pam-034 starts on the summary  {"hash":"#patient/pam-034","patient":true,"who":"Grace Jensen · female, 69 years · born 20 Dec 1956 · id pam-034"}
+PASS  ... and "← Worklist" from there loads the worklist
+PASS  ... and a reload on the worklist stays on the worklist  /nurse/?server=https%3A%2F%2Fgw.interop.community%2FQHConnectathon2026%2Fopen&patientId=pam-034&today=2026-10-28# As of 2026-10-28 · 8 active episodes, 17 open follow-ups read
+PASS  ?fhirServiceUrl=…&patientId=pam-034 starts on the summary  {"hash":"#patient/pam-034","patient":true,"who":"Grace Jensen · female, 69 years · born 20 Dec 1956 · id pam-034"}
+PASS  no ?server and no SMART session: "Not launched" message
+== Console
+PASS  no JS errors or console errors in the nurse app
+
+ALL PASS

@@ -1,0 +1,78 @@
+== Practice lists vs plain FHIR searches
+PASS  [2026-10-06] pam-practice-wattle: loaded
+PASS  [2026-10-06] pam-practice-wattle: tiles {"pam":"19","managed":"4","open":"7","overdue":"0"}
+PASS  [2026-10-06] pam-practice-wattle: patient order (19)
+PASS  [2026-10-06] pam-practice-wattle: rows (status, surgery, days, GP, Hb, ferritin, task due badges)
+PASS  [2026-10-06] pam-practice-wattle: recently completed (10)
+PASS  [2026-10-06] pam-practice-wattle: controls
+PASS  [2026-10-06] pam-practice-bayview: loaded
+PASS  [2026-10-06] pam-practice-bayview: tiles {"pam":"8","managed":"2","open":"4","overdue":"0"}
+PASS  [2026-10-06] pam-practice-bayview: patient order (8)
+PASS  [2026-10-06] pam-practice-bayview: rows (status, surgery, days, GP, Hb, ferritin, task due badges)
+PASS  [2026-10-06] pam-practice-bayview: recently completed (2)
+PASS  [2026-10-06] pam-practice-bayview: controls
+PASS  [2026-10-06] pam-practice-ridgeline: loaded
+PASS  [2026-10-06] pam-practice-ridgeline: tiles {"pam":"10","managed":"1","open":"1","overdue":"0"}
+PASS  [2026-10-06] pam-practice-ridgeline: patient order (10)
+PASS  [2026-10-06] pam-practice-ridgeline: rows (status, surgery, days, GP, Hb, ferritin, task due badges)
+PASS  [2026-10-06] pam-practice-ridgeline: recently completed (5)
+PASS  [2026-10-06] pam-practice-ridgeline: controls
+PASS  [2026-10-06] pam-practice-wattle gp=pam-gp-1: loaded
+PASS  [2026-10-06] pam-practice-wattle gp=pam-gp-1: tiles {"pam":"10","managed":"1","open":"3","overdue":"0"}
+PASS  [2026-10-06] pam-practice-wattle gp=pam-gp-1: patient order (10)
+PASS  [2026-10-06] pam-practice-wattle gp=pam-gp-1: rows (status, surgery, days, GP, Hb, ferritin, task due badges)
+PASS  [2026-10-06] pam-practice-wattle gp=pam-gp-1: recently completed (7)
+PASS  [2026-10-06] pam-practice-wattle gp=pam-gp-1: controls
+PASS  [2026-10-28] pam-practice-wattle: loaded
+PASS  [2026-10-28] pam-practice-wattle: tiles {"pam":"19","managed":"4","open":"7","overdue":"1"}
+PASS  [2026-10-28] pam-practice-wattle: patient order (19)
+PASS  [2026-10-28] pam-practice-wattle: rows (status, surgery, days, GP, Hb, ferritin, task due badges)
+PASS  [2026-10-28] pam-practice-wattle: recently completed (10)
+PASS  [2026-10-28] pam-practice-wattle: controls
+PASS  [2026-10-28] pam-practice-bayview: loaded
+PASS  [2026-10-28] pam-practice-bayview: tiles {"pam":"8","managed":"2","open":"4","overdue":"2"}
+PASS  [2026-10-28] pam-practice-bayview: patient order (8)
+PASS  [2026-10-28] pam-practice-bayview: rows (status, surgery, days, GP, Hb, ferritin, task due badges)
+PASS  [2026-10-28] pam-practice-bayview: recently completed (2)
+PASS  [2026-10-28] pam-practice-bayview: controls
+PASS  [2026-10-28] pam-practice-ridgeline: loaded
+PASS  [2026-10-28] pam-practice-ridgeline: tiles {"pam":"10","managed":"1","open":"1","overdue":"0"}
+PASS  [2026-10-28] pam-practice-ridgeline: patient order (10)
+PASS  [2026-10-28] pam-practice-ridgeline: rows (status, surgery, days, GP, Hb, ferritin, task due badges)
+PASS  [2026-10-28] pam-practice-ridgeline: recently completed (5)
+PASS  [2026-10-28] pam-practice-ridgeline: controls
+PASS  [2026-10-28] pam-practice-wattle gp=pam-gp-1: loaded
+PASS  [2026-10-28] pam-practice-wattle gp=pam-gp-1: tiles {"pam":"10","managed":"1","open":"3","overdue":"1"}
+PASS  [2026-10-28] pam-practice-wattle gp=pam-gp-1: patient order (10)
+PASS  [2026-10-28] pam-practice-wattle gp=pam-gp-1: rows (status, surgery, days, GP, Hb, ferritin, task due badges)
+PASS  [2026-10-28] pam-practice-wattle gp=pam-gp-1: recently completed (7)
+PASS  [2026-10-28] pam-practice-wattle gp=pam-gp-1: controls
+== Patient summary (shared with apps/nurse)
+PASS  pam-034: summary loaded in gp-practice
+PASS  pam-034: same summary text as apps/nurse
+PASS  pam-034: GP-owned follow-up shown with its owner
+PASS  pam-040: summary loaded in gp-practice
+PASS  pam-040: same summary text as apps/nurse
+PASS  pam-040: GP-owned follow-up shown with its owner
+== Navigation and URL state
+PASS  no ?practice= and no fhirUser: no practice chosen
+PASS  picker offers the 6 practices of GP PractitionerRoles
+PASS  choices are written to the URL
+PASS  after reload: same practice, GP filter and rows
+PASS  row link opens #patient/pam-027
+PASS  back link text
+PASS  "← Practice list" returns to the same list
+PASS  URL keeps ?practice=&gp= through the summary
+PASS  clicking elsewhere in a row opens the summary
+PASS  browser back / forward between list and summary
+PASS  reload on a summary stays on the summary
+PASS  ?fhirServiceUrl= (no login) loads the practice
+PASS  FHIR queries panel lists the searches
+PASS  fhirUser Practitioner/pam-gp-1 -> Wattle Street, GP (My patients)
+PASS  fhirUser Practitioner/pam-nurse-1 -> no practice (picker)
+PASS  fhirUser Patient/pam-001 -> not a practitioner (picker)
+PASS  without a launch or ?server=: "Not launched" message
+== Console
+PASS  no JS errors in the app
+
+ALL PASS

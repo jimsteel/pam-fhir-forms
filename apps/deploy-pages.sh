@@ -22,6 +22,10 @@ fi
 
 rm -rf "$SITE/smart-forms" && cp -R "$HERE/smart-forms/dist" "$SITE/smart-forms"
 rm -rf "$SITE/pam-dashboard" && mkdir -p "$SITE/pam-dashboard" && cp "$HERE/pam-dashboard/"*.html "$SITE/pam-dashboard/"
+# The combined apps load shared code from ../solutions/ (published below), so the site layout must keep them side by side.
+for app in nurse gp-practice pam-service-dashboard; do
+  rm -rf "$SITE/$app" && mkdir -p "$SITE/$app" && rsync -a --exclude 'verify*' --exclude '*.png' "$HERE/$app/" "$SITE/$app/"
+done
 # Decks: the HTML embeds the theme; images are referenced as img/<deck>/... next to the HTML.
 rm -rf "$SITE/decks" && mkdir -p "$SITE/decks" && cp "$DECKS/build/"[0-9]*.html "$SITE/decks/" \
   && cp -R "$DECKS/build/img" "$SITE/decks/img" && cp "$DECKS/index.html" "$SITE/decks/index.html"

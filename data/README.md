@@ -2,7 +2,7 @@
 
 40 fictional preoperative anaemia patients (July 2025 – October 2026) as a FHIR R4 transaction
 bundle, following the [draft mapping](../FHIR-Mapping-DRAFT.md). All names, people and
-organisations are made up.
+organisations (including the general practices) are made up.
 
 | File | Purpose |
 |---|---|
@@ -16,14 +16,14 @@ organisations are made up.
 
 | Resource | Count | Notes |
 |---|---|---|
-| Patient | 40 | ids `pam-001`…`pam-040`; northside Brisbane postcodes |
+| Patient | 40 | ids `pam-001`…`pam-040`; northside Brisbane postcodes; 37 have a GP (`generalPractitioner` → the GP's PractitionerRole at their practice) |
 | Observation | 340 | Height, weight; Hb (718-7), ferritin (2276-4), TSAT (14801-5), CRP (1988-5) at referral, and again after treatment for those who finished |
 | ServiceRequest | 80 | Per patient: surgical waitlist entry (SNOMED procedure, elective category, unit) and the referral to blood management (referral source) |
 | Condition | 33 | Iron deficiency anaemia (22), iron deficiency (6), anaemia of chronic disease (5) |
 | MedicationRequest | 28 | IV iron (AMT), dose from Ganzoni |
 | EpisodeOfCare | 40 | 32 finished ("cleared"), 8 active ("being managed") |
-| Task | 8 | Follow-ups for active episodes |
-| Organization / Practitioner | 6 / 8 | Blood management service, surgical units, nurses, surgeons |
+| Task | 38 | 8 follow-ups for active episodes, owned by the blood management nurse; 30 for general practice, owned by the patient's GP: review the plan before surgery, recheck bloods 3 months after surgery, review a chronic disease (18 completed, 12 open) |
+| Organization / Practitioner / PractitionerRole | 9 / 14 / 6 | Blood management service, surgical units, three general practices; nurses, surgeons, six GPs; each GP's role at their practice (phone, fake Medicare provider number starting with 0) |
 
 Local codes (elective category, referral source, episode and task types) use the placeholder
 system `https://jimsteel.github.io/pam-fhir-forms/CodeSystem/…` until the mapping is agreed.

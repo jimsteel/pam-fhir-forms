@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>General practice: PAM patients</title>
+<link rel="icon" href="data:,">
+<script src="https://cdn.jsdelivr.net/npm/fhirclient@2.6.3/build/fhir-client.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/4.1.2/plotly-cartesian.min.js"></script>
+<!-- Shared with the nurse app and the B1 reference solution (site layout: /gp-practice/ next to /nurse/ and /solutions/) -->
+<script src="../solutions/B1-patient-summary/logic.js"></script>
+<link rel="stylesheet" href="../nurse/style.css">
+<style>
+  .gp-who { font-size: 15px; color: var(--text); font-weight: 600; }
+  .tasks-cell > div + div { margin-top: 4px; }
+  .status-pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; border: 1px solid currentColor; white-space: nowrap; }
+  .status-pill.active { color: var(--teal); }
+  .status-pill.finished { color: var(--muted); }
+  .empty { padding: 24px; text-align: center; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>General practice: patients in patient blood management</h1>
+  <span class="src" id="app-source">Connecting…</span>
+</header>
+<main>
+  <div id="app-message"></div>
+
+  <!-- View 1: the practice's PAM patients and its GPs' open tasks -->
+  <section id="view-worklist" aria-labelledby="gp-title" hidden>
+    <h2 id="gp-title" tabindex="-1" style="font-size: 18px; margin: 0 0 12px; outline: none;">Practice</h2>
+    <div class="bar">
+      <label id="gp-practice-label">Practice <select id="gp-practice"><option value="">Choose a practice…</option></select></label>
+      <span id="gp-practice-fixed" class="gp-who" hidden></span>
+      <label>Patients <select id="gp-gp"><option value="">Whole practice</option></select></label>
+      <label>Today <input type="date" id="gp-today"></label>
+      <span id="gp-status" class="status">Loading…</span>
+    </div>
+
+    <div class="tiles">
+      <div class="tile"><div class="n" id="gp-t-pam">–</div><div class="l">Patients in PAM</div></div>
+      <div class="tile"><div class="n" id="gp-t-managed">–</div><div class="l">Being managed (active episode)</div></div>
+      <div class="tile"><div class="n" id="gp-t-open">–</div><div class="l">Open practice tasks</div></div>
+      <div class="tile"><div class="n" id="gp-t-overdue">–</div><div class="l">Practice tasks overdue</div></div>
+    </div>
+
+    <div class="card">
+      <h2>Patients in patient blood management</h2>
+      <p class="sub">The practice's patients with a PAM episode: patients with open practice tasks first (soonest due), then by surgery date.
+        Select a patient to open their summary.</p>
+      <div class="scroll"><table id="gp-list" class="linked"></table></div>
+    </div>
+
+    <div class="card">
+      <h2>Recently completed practice tasks</h2>
+      <p class="sub">The 10 most recent, for the patients above. The data records no completion date, so the due date stands in for it.</p>
+      <div class="scroll"><table id="gp-done" class="linked"></table></div>
+    </div>
+
+    <details>
+      <summary>The FHIR queries behind this page</summary>
+      <pre id="gp-query"></pre>
+      <ul class="note">
+        <li><b>Practices:</b> Organizations that are the <code>organization</code> of a PractitionerRole coded SNOMED CT 62247001
+          (General practitioner); the practice's GPs are those roles' practitioners.</li>
+        <li><b>Your practice:</b> when launched with a login, the PractitionerRoles of the <code>fhirUser</code> Practitioner; a GP also
+          gets "My patients".</li>
+        <li><b>Patients:</b> <code>Patient.generalPractitioner</code> is one of the practice's GP roles, and the patient has an
+          EpisodeOfCare of type <code>episode-type|pam</code>: active = being managed, finished = cleared.</li>
+        <li><b>Surgery:</b> the next booked waitlist ServiceRequest (category <code>elective-category</code>) from today, else the most
+          recent one. <b>Latest Hb / ferritin:</b> newest Observation (LOINC 718-7 / 2276-4), flagged below 120/130 g/L (F/M) or 100 µg/L.</li>
+        <li><b>Practice tasks:</b> Tasks owned by the practice's GPs (<code>owner</code> = their Practitioner or PractitionerRole),
+          open = requested, received, accepted, ready, in-progress or on-hold. Due = <code>restriction.period.end</code>, else
+          <code>executionPeriod.end</code>. Overdue = due before today; soon = within 7 days.</li>
+        <li>The practice filter only chooses what is shown: with SMART v1 scopes (<code>user/*.read</code>) the server, not this page,
+          decides what a user can read. See the README.</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- View 2: the nurse app's patient summary (../nurse/summary.js builds it here) -->
+  <section id="view-patient" aria-labelledby="pt-who" data-back="Practice list" hidden></section>
+</main>
+<script src="../nurse/common.js"></script>
+<script src="../nurse/summary.js"></script>
+<script src="practice.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

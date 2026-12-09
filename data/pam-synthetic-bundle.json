@@ -484,6 +484,12 @@
       "postalCode": "4012",
       "country": "AU"
      }
+    ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-1-role",
+      "display": "Dr Nadia Okafor"
+     }
     ]
    },
    "request": {
@@ -1275,6 +1281,12 @@
       "postalCode": "4012",
       "country": "AU"
      }
+    ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-1-role",
+      "display": "Dr Nadia Okafor"
+     }
     ]
    },
    "request": {
@@ -2065,6 +2077,12 @@
       "state": "QLD",
       "postalCode": "4030",
       "country": "AU"
+     }
+    ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-3-role",
+      "display": "Dr Rosa Delgado"
      }
     ]
    },
@@ -2858,6 +2876,12 @@
       "country": "AU"
      }
     ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-4-role",
+      "display": "Dr Kenji Watanabe"
+     }
+    ],
     "communication": [
      {
       "language": {
@@ -3364,6 +3388,12 @@
       "postalCode": "4030",
       "country": "AU"
      }
+    ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-6-role",
+      "display": "Dr Owen Gallagher"
+     }
     ]
    },
    "request": {
@@ -3856,6 +3886,12 @@
       "postalCode": "4030",
       "country": "AU"
      }
+    ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-4-role",
+      "display": "Dr Kenji Watanabe"
+     }
     ]
    },
    "request": {
@@ -4347,6 +4383,12 @@
       "state": "QLD",
       "postalCode": "4020",
       "country": "AU"
+     }
+    ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-2-role",
+      "display": "Dr Liam Brennan"
      }
     ]
    },
@@ -5139,6 +5181,12 @@
       "postalCode": "4509",
       "country": "AU"
      }
+    ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-5-role",
+      "display": "Dr Fatima Siddiqui"
+     }
     ]
    },
    "request": {
@@ -5871,6 +5919,12 @@
       "postalCode": "4510",
       "country": "AU"
      }
+    ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-2-role",
+      "display": "Dr Liam Brennan"
+     }
     ]
    },
    "request": {
@@ -6362,6 +6416,12 @@
       "state": "QLD",
       "postalCode": "4031",
       "country": "AU"
+     }
+    ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-5-role",
+      "display": "Dr Fatima Siddiqui"
      }
     ],
     "communication": [
@@ -7169,6 +7229,12 @@
       "postalCode": "4032",
       "country": "AU"
      }
+    ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-2-role",
+      "display": "Dr Liam Brennan"
+     }
     ]
    },
    "request": {
@@ -7959,6 +8025,12 @@
       "state": "QLD",
       "postalCode": "4510",
       "country": "AU"
+     }
+    ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-2-role",
+      "display": "Dr Liam Brennan"
      }
     ]
    },
@@ -9542,6 +9614,12 @@
       "postalCode": "4031",
       "country": "AU"
      }
+    ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-2-role",
+      "display": "Dr Liam Brennan"
+     }
     ]
    },
    "request": {
@@ -10273,6 +10351,12 @@
       "state": "QLD",
       "postalCode": "4510",
       "country": "AU"
+     }
+    ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-6-role",
+      "display": "Dr Owen Gallagher"
      }
     ]
    },
@@ -11006,6 +11090,12 @@
       "postalCode": "4012",
       "country": "AU"
      }
+    ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-5-role",
+      "display": "Dr Fatima Siddiqui"
+     }
     ]
    },
    "request": {
@@ -11498,6 +11588,12 @@
       "postalCode": "4509",
       "country": "AU"
      }
+    ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-6-role",
+      "display": "Dr Owen Gallagher"
+     }
     ]
    },
    "request": {
@@ -11989,6 +12085,12 @@
       "state": "QLD",
       "postalCode": "4034",
       "country": "AU"
+     }
+    ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-1-role",
+      "display": "Dr Nadia Okafor"
      }
     ]
    },
@@ -12781,6 +12883,12 @@
       "postalCode": "4031",
       "country": "AU"
      }
+    ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-1-role",
+      "display": "Dr Nadia Okafor"
+     }
     ]
    },
    "request": {
@@ -13571,6 +13679,12 @@
       "state": "QLD",
       "postalCode": "4503",
       "country": "AU"
+     }
+    ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-1-role",
+      "display": "Dr Nadia Okafor"
      }
     ]
    },
@@ -14363,6 +14477,12 @@
       "postalCode": "4503",
       "country": "AU"
      }
+    ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-3-role",
+      "display": "Dr Rosa Delgado"
+     }
     ]
    },
    "request": {
@@ -15153,6 +15273,12 @@
       "state": "QLD",
       "postalCode": "4034",
       "country": "AU"
+     }
+    ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-2-role",
+      "display": "Dr Liam Brennan"
      }
     ]
    },
@@ -15945,6 +16071,12 @@
       "postalCode": "4500",
       "country": "AU"
      }
+    ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-1-role",
+      "display": "Dr Nadia Okafor"
+     }
     ]
    },
    "request": {
@@ -16736,6 +16868,12 @@
       "postalCode": "4503",
       "country": "AU"
      }
+    ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-6-role",
+      "display": "Dr Owen Gallagher"
+     }
     ]
    },
    "request": {
@@ -17526,6 +17664,12 @@
       "state": "QLD",
       "postalCode": "4012",
       "country": "AU"
+     }
+    ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-6-role",
+      "display": "Dr Owen Gallagher"
      }
     ],
     "communication": [
@@ -18825,6 +18969,12 @@
       "postalCode": "4500",
       "country": "AU"
      }
+    ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-4-role",
+      "display": "Dr Kenji Watanabe"
+     }
     ]
    },
    "request": {
@@ -19556,6 +19706,12 @@
       "state": "QLD",
       "postalCode": "4012",
       "country": "AU"
+     }
+    ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-1-role",
+      "display": "Dr Nadia Okafor"
      }
     ]
    },
@@ -20348,6 +20504,12 @@
       "postalCode": "4020",
       "country": "AU"
      }
+    ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-5-role",
+      "display": "Dr Fatima Siddiqui"
+     }
     ]
    },
    "request": {
@@ -21138,6 +21300,12 @@
       "state": "QLD",
       "postalCode": "4500",
       "country": "AU"
+     }
+    ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-1-role",
+      "display": "Dr Nadia Okafor"
      }
     ]
    },
@@ -21930,6 +22098,12 @@
       "postalCode": "4509",
       "country": "AU"
      }
+    ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-1-role",
+      "display": "Dr Nadia Okafor"
+     }
     ]
    },
    "request": {
@@ -22721,6 +22895,12 @@
       "postalCode": "4503",
       "country": "AU"
      }
+    ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-3-role",
+      "display": "Dr Rosa Delgado"
+     }
     ]
    },
    "request": {
@@ -23375,6 +23555,12 @@
       "state": "QLD",
       "postalCode": "4034",
       "country": "AU"
+     }
+    ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-3-role",
+      "display": "Dr Rosa Delgado"
      }
     ]
    },
@@ -24167,6 +24353,12 @@
       "postalCode": "4031",
       "country": "AU"
      }
+    ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-2-role",
+      "display": "Dr Liam Brennan"
+     }
     ]
    },
    "request": {
@@ -24821,6 +25013,12 @@
       "state": "QLD",
       "postalCode": "4509",
       "country": "AU"
+     }
+    ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-5-role",
+      "display": "Dr Fatima Siddiqui"
      }
     ]
    },
@@ -25477,6 +25675,12 @@
       "postalCode": "4053",
       "country": "AU"
      }
+    ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-2-role",
+      "display": "Dr Liam Brennan"
+     }
     ]
    },
    "request": {
@@ -26132,6 +26336,12 @@
       "postalCode": "4510",
       "country": "AU"
      }
+    ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-2-role",
+      "display": "Dr Liam Brennan"
+     }
     ]
    },
    "request": {
@@ -26786,6 +26996,12 @@
       "state": "QLD",
       "postalCode": "4032",
       "country": "AU"
+     }
+    ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-4-role",
+      "display": "Dr Kenji Watanabe"
      }
     ],
     "communication": [
@@ -28068,6 +28284,12 @@
       "postalCode": "4020",
       "country": "AU"
      }
+    ],
+    "generalPractitioner": [
+     {
+      "reference": "PractitionerRole/pam-gp-1-role",
+      "display": "Dr Nadia Okafor"
+     }
     ]
    },
    "request": {
@@ -28643,6 +28865,1902 @@
    "request": {
     "method": "PUT",
     "url": "Task/pam-040-follow-up"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Organization",
+    "id": "pam-practice-wattle",
+    "identifier": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org.au/CodeSystem/v2-0203",
+         "code": "NOI",
+         "display": "National Organisation Identifier"
+        }
+       ],
+       "text": "HPI-O"
+      },
+      "system": "http://ns.electronichealth.net.au/id/hi/hpio/1.0",
+      "value": "8003629900000072"
+     }
+    ],
+    "name": "Wattle Street General Practice (synthetic)",
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/organization-type",
+        "code": "prov",
+        "display": "Healthcare Provider"
+       }
+      ],
+      "text": "Healthcare Provider"
+     }
+    ],
+    "address": [
+     {
+      "use": "work",
+      "city": "Kedron",
+      "state": "QLD",
+      "postalCode": "4031",
+      "country": "AU"
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Organization/pam-practice-wattle"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Organization",
+    "id": "pam-practice-bayview",
+    "identifier": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org.au/CodeSystem/v2-0203",
+         "code": "NOI",
+         "display": "National Organisation Identifier"
+        }
+       ],
+       "text": "HPI-O"
+      },
+      "system": "http://ns.electronichealth.net.au/id/hi/hpio/1.0",
+      "value": "8003629900000080"
+     }
+    ],
+    "name": "Bayview Family Medical (synthetic)",
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/organization-type",
+        "code": "prov",
+        "display": "Healthcare Provider"
+       }
+      ],
+      "text": "Healthcare Provider"
+     }
+    ],
+    "address": [
+     {
+      "use": "work",
+      "city": "Nundah",
+      "state": "QLD",
+      "postalCode": "4012",
+      "country": "AU"
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Organization/pam-practice-bayview"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Organization",
+    "id": "pam-practice-ridgeline",
+    "identifier": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org.au/CodeSystem/v2-0203",
+         "code": "NOI",
+         "display": "National Organisation Identifier"
+        }
+       ],
+       "text": "HPI-O"
+      },
+      "system": "http://ns.electronichealth.net.au/id/hi/hpio/1.0",
+      "value": "8003629900000098"
+     }
+    ],
+    "name": "Ridgeline Doctors (synthetic)",
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/organization-type",
+        "code": "prov",
+        "display": "Healthcare Provider"
+       }
+      ],
+      "text": "Healthcare Provider"
+     }
+    ],
+    "address": [
+     {
+      "use": "work",
+      "city": "Aspley",
+      "state": "QLD",
+      "postalCode": "4034",
+      "country": "AU"
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Organization/pam-practice-ridgeline"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Practitioner",
+    "id": "pam-gp-1",
+    "identifier": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+         "code": "NPI",
+         "display": "National provider identifier"
+        }
+       ],
+       "text": "HPI-I"
+      },
+      "system": "http://ns.electronichealth.net.au/id/hi/hpii/1.0",
+      "value": "8003619900000099"
+     }
+    ],
+    "name": [
+     {
+      "use": "official",
+      "prefix": [
+       "Dr"
+      ],
+      "given": [
+       "Nadia"
+      ],
+      "family": "Okafor"
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Practitioner/pam-gp-1"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "PractitionerRole",
+    "id": "pam-gp-1-role",
+    "active": true,
+    "practitioner": {
+     "reference": "Practitioner/pam-gp-1",
+     "display": "Dr Nadia Okafor"
+    },
+    "organization": {
+     "reference": "Organization/pam-practice-wattle",
+     "display": "Wattle Street General Practice (synthetic)"
+    },
+    "code": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "62247001",
+        "display": "General practitioner"
+       }
+      ],
+      "text": "General practitioner"
+     }
+    ],
+    "identifier": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org.au/CodeSystem/v2-0203",
+         "code": "UPIN",
+         "display": "Medicare Provider Number"
+        }
+       ],
+       "text": "Medicare Provider Number"
+      },
+      "system": "http://ns.electronichealth.net.au/id/medicare-provider-number",
+      "value": "000001AX"
+     }
+    ],
+    "telecom": [
+     {
+      "system": "phone",
+      "value": "07 5550 0101",
+      "use": "work"
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "PractitionerRole/pam-gp-1-role"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Practitioner",
+    "id": "pam-gp-2",
+    "identifier": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+         "code": "NPI",
+         "display": "National provider identifier"
+        }
+       ],
+       "text": "HPI-I"
+      },
+      "system": "http://ns.electronichealth.net.au/id/hi/hpii/1.0",
+      "value": "8003619900000107"
+     }
+    ],
+    "name": [
+     {
+      "use": "official",
+      "prefix": [
+       "Dr"
+      ],
+      "given": [
+       "Liam"
+      ],
+      "family": "Brennan"
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Practitioner/pam-gp-2"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "PractitionerRole",
+    "id": "pam-gp-2-role",
+    "active": true,
+    "practitioner": {
+     "reference": "Practitioner/pam-gp-2",
+     "display": "Dr Liam Brennan"
+    },
+    "organization": {
+     "reference": "Organization/pam-practice-wattle",
+     "display": "Wattle Street General Practice (synthetic)"
+    },
+    "code": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "62247001",
+        "display": "General practitioner"
+       }
+      ],
+      "text": "General practitioner"
+     }
+    ],
+    "identifier": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org.au/CodeSystem/v2-0203",
+         "code": "UPIN",
+         "display": "Medicare Provider Number"
+        }
+       ],
+       "text": "Medicare Provider Number"
+      },
+      "system": "http://ns.electronichealth.net.au/id/medicare-provider-number",
+      "value": "000002BX"
+     }
+    ],
+    "telecom": [
+     {
+      "system": "phone",
+      "value": "07 5550 0102",
+      "use": "work"
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "PractitionerRole/pam-gp-2-role"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Practitioner",
+    "id": "pam-gp-3",
+    "identifier": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+         "code": "NPI",
+         "display": "National provider identifier"
+        }
+       ],
+       "text": "HPI-I"
+      },
+      "system": "http://ns.electronichealth.net.au/id/hi/hpii/1.0",
+      "value": "8003619900000115"
+     }
+    ],
+    "name": [
+     {
+      "use": "official",
+      "prefix": [
+       "Dr"
+      ],
+      "given": [
+       "Rosa"
+      ],
+      "family": "Delgado"
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Practitioner/pam-gp-3"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "PractitionerRole",
+    "id": "pam-gp-3-role",
+    "active": true,
+    "practitioner": {
+     "reference": "Practitioner/pam-gp-3",
+     "display": "Dr Rosa Delgado"
+    },
+    "organization": {
+     "reference": "Organization/pam-practice-bayview",
+     "display": "Bayview Family Medical (synthetic)"
+    },
+    "code": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "62247001",
+        "display": "General practitioner"
+       }
+      ],
+      "text": "General practitioner"
+     }
+    ],
+    "identifier": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org.au/CodeSystem/v2-0203",
+         "code": "UPIN",
+         "display": "Medicare Provider Number"
+        }
+       ],
+       "text": "Medicare Provider Number"
+      },
+      "system": "http://ns.electronichealth.net.au/id/medicare-provider-number",
+      "value": "000003CX"
+     }
+    ],
+    "telecom": [
+     {
+      "system": "phone",
+      "value": "07 5550 0103",
+      "use": "work"
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "PractitionerRole/pam-gp-3-role"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Practitioner",
+    "id": "pam-gp-4",
+    "identifier": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+         "code": "NPI",
+         "display": "National provider identifier"
+        }
+       ],
+       "text": "HPI-I"
+      },
+      "system": "http://ns.electronichealth.net.au/id/hi/hpii/1.0",
+      "value": "8003619900000123"
+     }
+    ],
+    "name": [
+     {
+      "use": "official",
+      "prefix": [
+       "Dr"
+      ],
+      "given": [
+       "Kenji"
+      ],
+      "family": "Watanabe"
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Practitioner/pam-gp-4"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "PractitionerRole",
+    "id": "pam-gp-4-role",
+    "active": true,
+    "practitioner": {
+     "reference": "Practitioner/pam-gp-4",
+     "display": "Dr Kenji Watanabe"
+    },
+    "organization": {
+     "reference": "Organization/pam-practice-bayview",
+     "display": "Bayview Family Medical (synthetic)"
+    },
+    "code": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "62247001",
+        "display": "General practitioner"
+       }
+      ],
+      "text": "General practitioner"
+     }
+    ],
+    "identifier": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org.au/CodeSystem/v2-0203",
+         "code": "UPIN",
+         "display": "Medicare Provider Number"
+        }
+       ],
+       "text": "Medicare Provider Number"
+      },
+      "system": "http://ns.electronichealth.net.au/id/medicare-provider-number",
+      "value": "000004DX"
+     }
+    ],
+    "telecom": [
+     {
+      "system": "phone",
+      "value": "07 5550 0104",
+      "use": "work"
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "PractitionerRole/pam-gp-4-role"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Practitioner",
+    "id": "pam-gp-5",
+    "identifier": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+         "code": "NPI",
+         "display": "National provider identifier"
+        }
+       ],
+       "text": "HPI-I"
+      },
+      "system": "http://ns.electronichealth.net.au/id/hi/hpii/1.0",
+      "value": "8003619900000131"
+     }
+    ],
+    "name": [
+     {
+      "use": "official",
+      "prefix": [
+       "Dr"
+      ],
+      "given": [
+       "Fatima"
+      ],
+      "family": "Siddiqui"
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Practitioner/pam-gp-5"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "PractitionerRole",
+    "id": "pam-gp-5-role",
+    "active": true,
+    "practitioner": {
+     "reference": "Practitioner/pam-gp-5",
+     "display": "Dr Fatima Siddiqui"
+    },
+    "organization": {
+     "reference": "Organization/pam-practice-ridgeline",
+     "display": "Ridgeline Doctors (synthetic)"
+    },
+    "code": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "62247001",
+        "display": "General practitioner"
+       }
+      ],
+      "text": "General practitioner"
+     }
+    ],
+    "identifier": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org.au/CodeSystem/v2-0203",
+         "code": "UPIN",
+         "display": "Medicare Provider Number"
+        }
+       ],
+       "text": "Medicare Provider Number"
+      },
+      "system": "http://ns.electronichealth.net.au/id/medicare-provider-number",
+      "value": "000005EX"
+     }
+    ],
+    "telecom": [
+     {
+      "system": "phone",
+      "value": "07 5550 0105",
+      "use": "work"
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "PractitionerRole/pam-gp-5-role"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Practitioner",
+    "id": "pam-gp-6",
+    "identifier": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+         "code": "NPI",
+         "display": "National provider identifier"
+        }
+       ],
+       "text": "HPI-I"
+      },
+      "system": "http://ns.electronichealth.net.au/id/hi/hpii/1.0",
+      "value": "8003619900000149"
+     }
+    ],
+    "name": [
+     {
+      "use": "official",
+      "prefix": [
+       "Dr"
+      ],
+      "given": [
+       "Owen"
+      ],
+      "family": "Gallagher"
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Practitioner/pam-gp-6"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "PractitionerRole",
+    "id": "pam-gp-6-role",
+    "active": true,
+    "practitioner": {
+     "reference": "Practitioner/pam-gp-6",
+     "display": "Dr Owen Gallagher"
+    },
+    "organization": {
+     "reference": "Organization/pam-practice-ridgeline",
+     "display": "Ridgeline Doctors (synthetic)"
+    },
+    "code": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "62247001",
+        "display": "General practitioner"
+       }
+      ],
+      "text": "General practitioner"
+     }
+    ],
+    "identifier": [
+     {
+      "type": {
+       "coding": [
+        {
+         "system": "http://terminology.hl7.org.au/CodeSystem/v2-0203",
+         "code": "UPIN",
+         "display": "Medicare Provider Number"
+        }
+       ],
+       "text": "Medicare Provider Number"
+      },
+      "system": "http://ns.electronichealth.net.au/id/medicare-provider-number",
+      "value": "000006FX"
+     }
+    ],
+    "telecom": [
+     {
+      "system": "phone",
+      "value": "07 5550 0106",
+      "use": "work"
+     }
+    ]
+   },
+   "request": {
+    "method": "PUT",
+    "url": "PractitionerRole/pam-gp-6-role"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Task",
+    "id": "pam-001-gp",
+    "status": "completed",
+    "intent": "order",
+    "code": {
+     "coding": [
+      {
+       "system": "https://jimsteel.github.io/pam-fhir-forms/CodeSystem/task-type",
+       "code": "gp-recheck",
+       "display": "Recheck FBC and iron studies 3 months after surgery"
+      }
+     ],
+     "text": "Recheck FBC and iron studies 3 months after surgery"
+    },
+    "focus": {
+     "reference": "EpisodeOfCare/pam-001-episode"
+    },
+    "for": {
+     "reference": "Patient/pam-001"
+    },
+    "requester": {
+     "reference": "Practitioner/pam-nurse-2"
+    },
+    "owner": {
+     "reference": "Practitioner/pam-gp-1"
+    },
+    "authoredOn": "2025-09-06",
+    "restriction": {
+     "period": {
+      "end": "2026-01-19"
+     }
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Task/pam-001-gp"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Task",
+    "id": "pam-002-gp",
+    "status": "completed",
+    "intent": "order",
+    "code": {
+     "coding": [
+      {
+       "system": "https://jimsteel.github.io/pam-fhir-forms/CodeSystem/task-type",
+       "code": "gp-recheck",
+       "display": "Recheck FBC and iron studies 3 months after surgery"
+      }
+     ],
+     "text": "Recheck FBC and iron studies 3 months after surgery"
+    },
+    "focus": {
+     "reference": "EpisodeOfCare/pam-002-episode"
+    },
+    "for": {
+     "reference": "Patient/pam-002"
+    },
+    "requester": {
+     "reference": "Practitioner/pam-nurse-3"
+    },
+    "owner": {
+     "reference": "Practitioner/pam-gp-1"
+    },
+    "authoredOn": "2026-03-12",
+    "restriction": {
+     "period": {
+      "end": "2026-06-28"
+     }
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Task/pam-002-gp"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Task",
+    "id": "pam-003-gp",
+    "status": "completed",
+    "intent": "order",
+    "code": {
+     "coding": [
+      {
+       "system": "https://jimsteel.github.io/pam-fhir-forms/CodeSystem/task-type",
+       "code": "gp-recheck",
+       "display": "Recheck FBC and iron studies 3 months after surgery"
+      }
+     ],
+     "text": "Recheck FBC and iron studies 3 months after surgery"
+    },
+    "focus": {
+     "reference": "EpisodeOfCare/pam-003-episode"
+    },
+    "for": {
+     "reference": "Patient/pam-003"
+    },
+    "requester": {
+     "reference": "Practitioner/pam-nurse-1"
+    },
+    "owner": {
+     "reference": "Practitioner/pam-gp-3"
+    },
+    "authoredOn": "2026-04-22",
+    "restriction": {
+     "period": {
+      "end": "2026-07-20"
+     }
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Task/pam-003-gp"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Task",
+    "id": "pam-007-gp",
+    "status": "completed",
+    "intent": "order",
+    "code": {
+     "coding": [
+      {
+       "system": "https://jimsteel.github.io/pam-fhir-forms/CodeSystem/task-type",
+       "code": "gp-recheck",
+       "display": "Recheck FBC and iron studies 3 months after surgery"
+      }
+     ],
+     "text": "Recheck FBC and iron studies 3 months after surgery"
+    },
+    "focus": {
+     "reference": "EpisodeOfCare/pam-007-episode"
+    },
+    "for": {
+     "reference": "Patient/pam-007"
+    },
+    "requester": {
+     "reference": "Practitioner/pam-nurse-2"
+    },
+    "owner": {
+     "reference": "Practitioner/pam-gp-2"
+    },
+    "authoredOn": "2026-02-25",
+    "restriction": {
+     "period": {
+      "end": "2026-07-14"
+     }
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Task/pam-007-gp"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Task",
+    "id": "pam-008-gp",
+    "status": "completed",
+    "intent": "order",
+    "code": {
+     "coding": [
+      {
+       "system": "https://jimsteel.github.io/pam-fhir-forms/CodeSystem/task-type",
+       "code": "gp-chronic",
+       "display": "Review chronic disease contributing to anaemia"
+      }
+     ],
+     "text": "Review chronic disease contributing to anaemia"
+    },
+    "focus": {
+     "reference": "EpisodeOfCare/pam-008-episode"
+    },
+    "for": {
+     "reference": "Patient/pam-008"
+    },
+    "requester": {
+     "reference": "Practitioner/pam-nurse-3"
+    },
+    "owner": {
+     "reference": "Practitioner/pam-gp-5"
+    },
+    "authoredOn": "2026-03-02",
+    "restriction": {
+     "period": {
+      "end": "2026-03-23"
+     }
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Task/pam-008-gp"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Task",
+    "id": "pam-010-gp",
+    "status": "completed",
+    "intent": "order",
+    "code": {
+     "coding": [
+      {
+       "system": "https://jimsteel.github.io/pam-fhir-forms/CodeSystem/task-type",
+       "code": "gp-recheck",
+       "display": "Recheck FBC and iron studies 3 months after surgery"
+      }
+     ],
+     "text": "Recheck FBC and iron studies 3 months after surgery"
+    },
+    "focus": {
+     "reference": "EpisodeOfCare/pam-010-episode"
+    },
+    "for": {
+     "reference": "Patient/pam-010"
+    },
+    "requester": {
+     "reference": "Practitioner/pam-nurse-2"
+    },
+    "owner": {
+     "reference": "Practitioner/pam-gp-5"
+    },
+    "authoredOn": "2025-11-17",
+    "restriction": {
+     "period": {
+      "end": "2026-02-13"
+     }
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Task/pam-010-gp"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Task",
+    "id": "pam-011-gp",
+    "status": "completed",
+    "intent": "order",
+    "code": {
+     "coding": [
+      {
+       "system": "https://jimsteel.github.io/pam-fhir-forms/CodeSystem/task-type",
+       "code": "gp-recheck",
+       "display": "Recheck FBC and iron studies 3 months after surgery"
+      }
+     ],
+     "text": "Recheck FBC and iron studies 3 months after surgery"
+    },
+    "focus": {
+     "reference": "EpisodeOfCare/pam-011-episode"
+    },
+    "for": {
+     "reference": "Patient/pam-011"
+    },
+    "requester": {
+     "reference": "Practitioner/pam-nurse-3"
+    },
+    "owner": {
+     "reference": "Practitioner/pam-gp-2"
+    },
+    "authoredOn": "2025-09-12",
+    "restriction": {
+     "period": {
+      "end": "2026-01-25"
+     }
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Task/pam-011-gp"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Task",
+    "id": "pam-012-gp",
+    "status": "requested",
+    "intent": "order",
+    "code": {
+     "coding": [
+      {
+       "system": "https://jimsteel.github.io/pam-fhir-forms/CodeSystem/task-type",
+       "code": "gp-recheck",
+       "display": "Recheck FBC and iron studies 3 months after surgery"
+      }
+     ],
+     "text": "Recheck FBC and iron studies 3 months after surgery"
+    },
+    "focus": {
+     "reference": "EpisodeOfCare/pam-012-episode"
+    },
+    "for": {
+     "reference": "Patient/pam-012"
+    },
+    "requester": {
+     "reference": "Practitioner/pam-nurse-1"
+    },
+    "owner": {
+     "reference": "Practitioner/pam-gp-2"
+    },
+    "authoredOn": "2026-09-04",
+    "restriction": {
+     "period": {
+      "end": "2026-12-18"
+     }
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Task/pam-012-gp"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Task",
+    "id": "pam-014-gp",
+    "status": "completed",
+    "intent": "order",
+    "code": {
+     "coding": [
+      {
+       "system": "https://jimsteel.github.io/pam-fhir-forms/CodeSystem/task-type",
+       "code": "gp-chronic",
+       "display": "Review chronic disease contributing to anaemia"
+      }
+     ],
+     "text": "Review chronic disease contributing to anaemia"
+    },
+    "focus": {
+     "reference": "EpisodeOfCare/pam-014-episode"
+    },
+    "for": {
+     "reference": "Patient/pam-014"
+    },
+    "requester": {
+     "reference": "Practitioner/pam-nurse-3"
+    },
+    "owner": {
+     "reference": "Practitioner/pam-gp-2"
+    },
+    "authoredOn": "2026-05-31",
+    "restriction": {
+     "period": {
+      "end": "2026-06-25"
+     }
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Task/pam-014-gp"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Task",
+    "id": "pam-015-gp",
+    "status": "completed",
+    "intent": "order",
+    "code": {
+     "coding": [
+      {
+       "system": "https://jimsteel.github.io/pam-fhir-forms/CodeSystem/task-type",
+       "code": "gp-chronic",
+       "display": "Review chronic disease contributing to anaemia"
+      }
+     ],
+     "text": "Review chronic disease contributing to anaemia"
+    },
+    "focus": {
+     "reference": "EpisodeOfCare/pam-015-episode"
+    },
+    "for": {
+     "reference": "Patient/pam-015"
+    },
+    "requester": {
+     "reference": "Practitioner/pam-nurse-1"
+    },
+    "owner": {
+     "reference": "Practitioner/pam-gp-6"
+    },
+    "authoredOn": "2025-09-28",
+    "restriction": {
+     "period": {
+      "end": "2025-10-20"
+     }
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Task/pam-015-gp"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Task",
+    "id": "pam-018-gp",
+    "status": "completed",
+    "intent": "order",
+    "code": {
+     "coding": [
+      {
+       "system": "https://jimsteel.github.io/pam-fhir-forms/CodeSystem/task-type",
+       "code": "gp-recheck",
+       "display": "Recheck FBC and iron studies 3 months after surgery"
+      }
+     ],
+     "text": "Recheck FBC and iron studies 3 months after surgery"
+    },
+    "focus": {
+     "reference": "EpisodeOfCare/pam-018-episode"
+    },
+    "for": {
+     "reference": "Patient/pam-018"
+    },
+    "requester": {
+     "reference": "Practitioner/pam-nurse-1"
+    },
+    "owner": {
+     "reference": "Practitioner/pam-gp-1"
+    },
+    "authoredOn": "2026-03-29",
+    "restriction": {
+     "period": {
+      "end": "2026-06-22"
+     }
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Task/pam-018-gp"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Task",
+    "id": "pam-019-gp",
+    "status": "requested",
+    "intent": "order",
+    "code": {
+     "coding": [
+      {
+       "system": "https://jimsteel.github.io/pam-fhir-forms/CodeSystem/task-type",
+       "code": "gp-recheck",
+       "display": "Recheck FBC and iron studies 3 months after surgery"
+      }
+     ],
+     "text": "Recheck FBC and iron studies 3 months after surgery"
+    },
+    "focus": {
+     "reference": "EpisodeOfCare/pam-019-episode"
+    },
+    "for": {
+     "reference": "Patient/pam-019"
+    },
+    "requester": {
+     "reference": "Practitioner/pam-nurse-2"
+    },
+    "owner": {
+     "reference": "Practitioner/pam-gp-1"
+    },
+    "authoredOn": "2026-08-19",
+    "restriction": {
+     "period": {
+      "end": "2026-12-16"
+     }
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Task/pam-019-gp"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Task",
+    "id": "pam-020-gp",
+    "status": "completed",
+    "intent": "order",
+    "code": {
+     "coding": [
+      {
+       "system": "https://jimsteel.github.io/pam-fhir-forms/CodeSystem/task-type",
+       "code": "gp-recheck",
+       "display": "Recheck FBC and iron studies 3 months after surgery"
+      }
+     ],
+     "text": "Recheck FBC and iron studies 3 months after surgery"
+    },
+    "focus": {
+     "reference": "EpisodeOfCare/pam-020-episode"
+    },
+    "for": {
+     "reference": "Patient/pam-020"
+    },
+    "requester": {
+     "reference": "Practitioner/pam-nurse-3"
+    },
+    "owner": {
+     "reference": "Practitioner/pam-gp-1"
+    },
+    "authoredOn": "2025-09-14",
+    "restriction": {
+     "period": {
+      "end": "2025-12-23"
+     }
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Task/pam-020-gp"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Task",
+    "id": "pam-021-gp",
+    "status": "completed",
+    "intent": "order",
+    "code": {
+     "coding": [
+      {
+       "system": "https://jimsteel.github.io/pam-fhir-forms/CodeSystem/task-type",
+       "code": "gp-recheck",
+       "display": "Recheck FBC and iron studies 3 months after surgery"
+      }
+     ],
+     "text": "Recheck FBC and iron studies 3 months after surgery"
+    },
+    "focus": {
+     "reference": "EpisodeOfCare/pam-021-episode"
+    },
+    "for": {
+     "reference": "Patient/pam-021"
+    },
+    "requester": {
+     "reference": "Practitioner/pam-nurse-1"
+    },
+    "owner": {
+     "reference": "Practitioner/pam-gp-3"
+    },
+    "authoredOn": "2025-11-07",
+    "restriction": {
+     "period": {
+      "end": "2026-03-19"
+     }
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Task/pam-021-gp"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Task",
+    "id": "pam-022-gp",
+    "status": "completed",
+    "intent": "order",
+    "code": {
+     "coding": [
+      {
+       "system": "https://jimsteel.github.io/pam-fhir-forms/CodeSystem/task-type",
+       "code": "gp-recheck",
+       "display": "Recheck FBC and iron studies 3 months after surgery"
+      }
+     ],
+     "text": "Recheck FBC and iron studies 3 months after surgery"
+    },
+    "focus": {
+     "reference": "EpisodeOfCare/pam-022-episode"
+    },
+    "for": {
+     "reference": "Patient/pam-022"
+    },
+    "requester": {
+     "reference": "Practitioner/pam-nurse-2"
+    },
+    "owner": {
+     "reference": "Practitioner/pam-gp-2"
+    },
+    "authoredOn": "2026-01-25",
+    "restriction": {
+     "period": {
+      "end": "2026-05-16"
+     }
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Task/pam-022-gp"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Task",
+    "id": "pam-023-gp",
+    "status": "completed",
+    "intent": "order",
+    "code": {
+     "coding": [
+      {
+       "system": "https://jimsteel.github.io/pam-fhir-forms/CodeSystem/task-type",
+       "code": "gp-recheck",
+       "display": "Recheck FBC and iron studies 3 months after surgery"
+      }
+     ],
+     "text": "Recheck FBC and iron studies 3 months after surgery"
+    },
+    "focus": {
+     "reference": "EpisodeOfCare/pam-023-episode"
+    },
+    "for": {
+     "reference": "Patient/pam-023"
+    },
+    "requester": {
+     "reference": "Practitioner/pam-nurse-3"
+    },
+    "owner": {
+     "reference": "Practitioner/pam-gp-1"
+    },
+    "authoredOn": "2026-03-16",
+    "restriction": {
+     "period": {
+      "end": "2026-06-11"
+     }
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Task/pam-023-gp"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Task",
+    "id": "pam-024-gp",
+    "status": "completed",
+    "intent": "order",
+    "code": {
+     "coding": [
+      {
+       "system": "https://jimsteel.github.io/pam-fhir-forms/CodeSystem/task-type",
+       "code": "gp-recheck",
+       "display": "Recheck FBC and iron studies 3 months after surgery"
+      }
+     ],
+     "text": "Recheck FBC and iron studies 3 months after surgery"
+    },
+    "focus": {
+     "reference": "EpisodeOfCare/pam-024-episode"
+    },
+    "for": {
+     "reference": "Patient/pam-024"
+    },
+    "requester": {
+     "reference": "Practitioner/pam-nurse-1"
+    },
+    "owner": {
+     "reference": "Practitioner/pam-gp-6"
+    },
+    "authoredOn": "2026-01-29",
+    "restriction": {
+     "period": {
+      "end": "2026-04-29"
+     }
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Task/pam-024-gp"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Task",
+    "id": "pam-027-gp",
+    "status": "requested",
+    "intent": "order",
+    "code": {
+     "coding": [
+      {
+       "system": "https://jimsteel.github.io/pam-fhir-forms/CodeSystem/task-type",
+       "code": "gp-chronic",
+       "display": "Review chronic disease contributing to anaemia"
+      }
+     ],
+     "text": "Review chronic disease contributing to anaemia"
+    },
+    "focus": {
+     "reference": "EpisodeOfCare/pam-027-episode"
+    },
+    "for": {
+     "reference": "Patient/pam-027"
+    },
+    "requester": {
+     "reference": "Practitioner/pam-nurse-1"
+    },
+    "owner": {
+     "reference": "Practitioner/pam-gp-4"
+    },
+    "authoredOn": "2026-08-27",
+    "restriction": {
+     "period": {
+      "end": "2026-10-08"
+     }
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Task/pam-027-gp"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Task",
+    "id": "pam-028-gp",
+    "status": "requested",
+    "intent": "order",
+    "code": {
+     "coding": [
+      {
+       "system": "https://jimsteel.github.io/pam-fhir-forms/CodeSystem/task-type",
+       "code": "gp-recheck",
+       "display": "Recheck FBC and iron studies 3 months after surgery"
+      }
+     ],
+     "text": "Recheck FBC and iron studies 3 months after surgery"
+    },
+    "focus": {
+     "reference": "EpisodeOfCare/pam-028-episode"
+    },
+    "for": {
+     "reference": "Patient/pam-028"
+    },
+    "requester": {
+     "reference": "Practitioner/pam-nurse-2"
+    },
+    "owner": {
+     "reference": "Practitioner/pam-gp-1"
+    },
+    "authoredOn": "2026-09-06",
+    "restriction": {
+     "period": {
+      "end": "2026-12-28"
+     }
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Task/pam-028-gp"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Task",
+    "id": "pam-029-gp",
+    "status": "completed",
+    "intent": "order",
+    "code": {
+     "coding": [
+      {
+       "system": "https://jimsteel.github.io/pam-fhir-forms/CodeSystem/task-type",
+       "code": "gp-recheck",
+       "display": "Recheck FBC and iron studies 3 months after surgery"
+      }
+     ],
+     "text": "Recheck FBC and iron studies 3 months after surgery"
+    },
+    "focus": {
+     "reference": "EpisodeOfCare/pam-029-episode"
+    },
+    "for": {
+     "reference": "Patient/pam-029"
+    },
+    "requester": {
+     "reference": "Practitioner/pam-nurse-3"
+    },
+    "owner": {
+     "reference": "Practitioner/pam-gp-5"
+    },
+    "authoredOn": "2025-11-05",
+    "restriction": {
+     "period": {
+      "end": "2026-03-21"
+     }
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Task/pam-029-gp"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Task",
+    "id": "pam-030-gp",
+    "status": "completed",
+    "intent": "order",
+    "code": {
+     "coding": [
+      {
+       "system": "https://jimsteel.github.io/pam-fhir-forms/CodeSystem/task-type",
+       "code": "gp-recheck",
+       "display": "Recheck FBC and iron studies 3 months after surgery"
+      }
+     ],
+     "text": "Recheck FBC and iron studies 3 months after surgery"
+    },
+    "focus": {
+     "reference": "EpisodeOfCare/pam-030-episode"
+    },
+    "for": {
+     "reference": "Patient/pam-030"
+    },
+    "requester": {
+     "reference": "Practitioner/pam-nurse-1"
+    },
+    "owner": {
+     "reference": "Practitioner/pam-gp-1"
+    },
+    "authoredOn": "2026-03-14",
+    "restriction": {
+     "period": {
+      "end": "2026-06-09"
+     }
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Task/pam-030-gp"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Task",
+    "id": "pam-031-gp",
+    "status": "completed",
+    "intent": "order",
+    "code": {
+     "coding": [
+      {
+       "system": "https://jimsteel.github.io/pam-fhir-forms/CodeSystem/task-type",
+       "code": "gp-recheck",
+       "display": "Recheck FBC and iron studies 3 months after surgery"
+      }
+     ],
+     "text": "Recheck FBC and iron studies 3 months after surgery"
+    },
+    "focus": {
+     "reference": "EpisodeOfCare/pam-031-episode"
+    },
+    "for": {
+     "reference": "Patient/pam-031"
+    },
+    "requester": {
+     "reference": "Practitioner/pam-nurse-2"
+    },
+    "owner": {
+     "reference": "Practitioner/pam-gp-1"
+    },
+    "authoredOn": "2025-12-10",
+    "restriction": {
+     "period": {
+      "end": "2026-04-01"
+     }
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Task/pam-031-gp"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Task",
+    "id": "pam-032-gp",
+    "status": "requested",
+    "intent": "order",
+    "code": {
+     "coding": [
+      {
+       "system": "https://jimsteel.github.io/pam-fhir-forms/CodeSystem/task-type",
+       "code": "gp-review",
+       "display": "Review blood management plan and Hb before surgery"
+      }
+     ],
+     "text": "Review blood management plan and Hb before surgery"
+    },
+    "focus": {
+     "reference": "EpisodeOfCare/pam-032-episode"
+    },
+    "for": {
+     "reference": "Patient/pam-032"
+    },
+    "requester": {
+     "reference": "Practitioner/pam-nurse-3"
+    },
+    "owner": {
+     "reference": "Practitioner/pam-gp-3"
+    },
+    "authoredOn": "2026-10-05",
+    "restriction": {
+     "period": {
+      "end": "2026-10-29"
+     }
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Task/pam-032-gp"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Task",
+    "id": "pam-033-gp",
+    "status": "requested",
+    "intent": "order",
+    "code": {
+     "coding": [
+      {
+       "system": "https://jimsteel.github.io/pam-fhir-forms/CodeSystem/task-type",
+       "code": "gp-recheck",
+       "display": "Recheck FBC and iron studies 3 months after surgery"
+      }
+     ],
+     "text": "Recheck FBC and iron studies 3 months after surgery"
+    },
+    "focus": {
+     "reference": "EpisodeOfCare/pam-033-episode"
+    },
+    "for": {
+     "reference": "Patient/pam-033"
+    },
+    "requester": {
+     "reference": "Practitioner/pam-nurse-1"
+    },
+    "owner": {
+     "reference": "Practitioner/pam-gp-3"
+    },
+    "authoredOn": "2026-10-07",
+    "restriction": {
+     "period": {
+      "end": "2027-02-01"
+     }
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Task/pam-033-gp"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Task",
+    "id": "pam-034-gp",
+    "status": "requested",
+    "intent": "order",
+    "code": {
+     "coding": [
+      {
+       "system": "https://jimsteel.github.io/pam-fhir-forms/CodeSystem/task-type",
+       "code": "gp-review",
+       "display": "Review blood management plan and Hb before surgery"
+      }
+     ],
+     "text": "Review blood management plan and Hb before surgery"
+    },
+    "focus": {
+     "reference": "EpisodeOfCare/pam-034-episode"
+    },
+    "for": {
+     "reference": "Patient/pam-034"
+    },
+    "requester": {
+     "reference": "Practitioner/pam-nurse-2"
+    },
+    "owner": {
+     "reference": "Practitioner/pam-gp-2"
+    },
+    "authoredOn": "2026-09-28",
+    "restriction": {
+     "period": {
+      "end": "2026-12-15"
+     }
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Task/pam-034-gp"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Task",
+    "id": "pam-035-gp",
+    "status": "requested",
+    "intent": "order",
+    "code": {
+     "coding": [
+      {
+       "system": "https://jimsteel.github.io/pam-fhir-forms/CodeSystem/task-type",
+       "code": "gp-review",
+       "display": "Review blood management plan and Hb before surgery"
+      }
+     ],
+     "text": "Review blood management plan and Hb before surgery"
+    },
+    "focus": {
+     "reference": "EpisodeOfCare/pam-035-episode"
+    },
+    "for": {
+     "reference": "Patient/pam-035"
+    },
+    "requester": {
+     "reference": "Practitioner/pam-nurse-3"
+    },
+    "owner": {
+     "reference": "Practitioner/pam-gp-5"
+    },
+    "authoredOn": "2026-10-04",
+    "restriction": {
+     "period": {
+      "end": "2026-11-24"
+     }
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Task/pam-035-gp"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Task",
+    "id": "pam-036-gp",
+    "status": "requested",
+    "intent": "order",
+    "code": {
+     "coding": [
+      {
+       "system": "https://jimsteel.github.io/pam-fhir-forms/CodeSystem/task-type",
+       "code": "gp-review",
+       "display": "Review blood management plan and Hb before surgery"
+      }
+     ],
+     "text": "Review blood management plan and Hb before surgery"
+    },
+    "focus": {
+     "reference": "EpisodeOfCare/pam-036-episode"
+    },
+    "for": {
+     "reference": "Patient/pam-036"
+    },
+    "requester": {
+     "reference": "Practitioner/pam-nurse-1"
+    },
+    "owner": {
+     "reference": "Practitioner/pam-gp-2"
+    },
+    "authoredOn": "2026-09-27",
+    "restriction": {
+     "period": {
+      "end": "2026-11-10"
+     }
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Task/pam-036-gp"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Task",
+    "id": "pam-037-gp",
+    "status": "requested",
+    "intent": "order",
+    "code": {
+     "coding": [
+      {
+       "system": "https://jimsteel.github.io/pam-fhir-forms/CodeSystem/task-type",
+       "code": "gp-review",
+       "display": "Review blood management plan and Hb before surgery"
+      }
+     ],
+     "text": "Review blood management plan and Hb before surgery"
+    },
+    "focus": {
+     "reference": "EpisodeOfCare/pam-037-episode"
+    },
+    "for": {
+     "reference": "Patient/pam-037"
+    },
+    "requester": {
+     "reference": "Practitioner/pam-nurse-2"
+    },
+    "owner": {
+     "reference": "Practitioner/pam-gp-2"
+    },
+    "authoredOn": "2026-09-30",
+    "restriction": {
+     "period": {
+      "end": "2026-12-01"
+     }
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Task/pam-037-gp"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Task",
+    "id": "pam-038-gp",
+    "status": "requested",
+    "intent": "order",
+    "code": {
+     "coding": [
+      {
+       "system": "https://jimsteel.github.io/pam-fhir-forms/CodeSystem/task-type",
+       "code": "gp-review",
+       "display": "Review blood management plan and Hb before surgery"
+      }
+     ],
+     "text": "Review blood management plan and Hb before surgery"
+    },
+    "focus": {
+     "reference": "EpisodeOfCare/pam-038-episode"
+    },
+    "for": {
+     "reference": "Patient/pam-038"
+    },
+    "requester": {
+     "reference": "Practitioner/pam-nurse-3"
+    },
+    "owner": {
+     "reference": "Practitioner/pam-gp-4"
+    },
+    "authoredOn": "2026-10-05",
+    "restriction": {
+     "period": {
+      "end": "2026-10-25"
+     }
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Task/pam-038-gp"
+   }
+  },
+  {
+   "resource": {
+    "resourceType": "Task",
+    "id": "pam-040-gp",
+    "status": "requested",
+    "intent": "order",
+    "code": {
+     "coding": [
+      {
+       "system": "https://jimsteel.github.io/pam-fhir-forms/CodeSystem/task-type",
+       "code": "gp-review",
+       "display": "Review blood management plan and Hb before surgery"
+      }
+     ],
+     "text": "Review blood management plan and Hb before surgery"
+    },
+    "focus": {
+     "reference": "EpisodeOfCare/pam-040-episode"
+    },
+    "for": {
+     "reference": "Patient/pam-040"
+    },
+    "requester": {
+     "reference": "Practitioner/pam-nurse-2"
+    },
+    "owner": {
+     "reference": "Practitioner/pam-gp-1"
+    },
+    "authoredOn": "2026-09-26",
+    "restriction": {
+     "period": {
+      "end": "2026-10-23"
+     }
+    }
+   },
+   "request": {
+    "method": "PUT",
+    "url": "Task/pam-040-gp"
    }
   }
  ]

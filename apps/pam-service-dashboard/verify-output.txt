@@ -1,0 +1,75 @@
+# 1. Unfiltered: each tab vs the original solution page (server https://gw.interop.community/QHConnectathon2026/open, today 2026-12-09)
+PASS  Headline vs B3: tiles: {"referred":"40","managed":"8","cleared":"32","days":"36","daysActive":"80","edu":"0","eduMonth":"0.0"}
+PASS  Headline vs B3: education per month table: "<tbody><tr><th>Month</th><th>Sessions</th></tr><tr><td>2025-07</td><td>0</td></tr><tr><td>2025-08</td><td>0</td></tr><tr><td>2025-09</td><td>0</td></tr><tr><
+PASS  Referrals vs B4: quarters: ["2025–26 Q1","2025–26 Q2","2025–26 Q3","2025–26 Q4","2026–27 Q1","2026–27 Q2"]
+PASS  Referrals vs B4: referrals per quarter (PAM 9/10): [9,8,9,1,12,4]
+PASS  Referrals vs B4: waitlisted per quarter (PAM 10): [9,8,6,3,11,0]
+PASS  Referrals vs B4: by category per quarter (PAM 9): {"Category 1":[5,3,3,0,4,0],"Category 2":[2,2,6,1,6,1],"Category 3":[2,3,0,0,2,0],"Unknown":[0,0,0,0,0,3]}
+PASS  Referrals vs B4: by diagnosis per quarter (PAM 11): {"Iron deficiency anaemia":[5,2,4,0,10,1],"Iron deficiency":[0,4,2,0,0,0],"Anaemia of chronic disease":[1,0,1,1,2,0],"Anaemia":[0,0,0,0,0,0],"Other diagnosis"
+PASS  Profile vs B5: unit (chart bars, in order): {"Gynaecology":10,"Urology":10,"Cardiothoracic":7,"Colorectal":7,"Orthopaedics":6,"Not recorded":3}
+PASS  Profile vs B5: source (chart bars, in order): {"Surgeon":21,"Pre-admission clinic":12,"Anaesthetist":5,"General practitioner":3,"Not recorded":2}
+PASS  Profile vs B5: treatment (chart bars, in order): {"IV iron: ferric carboxymaltose":21,"No iron: cleared without it":11,"IV iron: ferric derisomaltose":7,"Iron (as ferric derisomaltose) 1 g/10 mL injection, v
+PASS  Outcomes vs B6 (iv, anchor): patients, summary by test and sex, left out: {"n":29,"ids":["pam-001","pam-002","pam-003","pam-007","pam-010","pam-011","pam-012","pam-013","pam-018","pam-019","pam-020","pam-021","pam-022","pam-023","pa
+PASS  Outcomes vs B6 (iv, span): patients, summary by test and sex, left out: {"n":29,"ids":["pam-001","pam-002","pam-003","pam-007","pam-010","pam-011","pam-012","pam-013","pam-018","pam-019","pam-020","pam-021","pam-022","pam-023","pa
+PASS  Outcomes vs B6 (noiv, anchor): patients, summary by test and sex, left out: {"n":12,"ids":["pam-004","pam-005","pam-006","pam-008","pam-009","pam-014","pam-015","pam-016","pam-017","pam-025","pam-027","pam-038"],"summary":{"718-7":{"f
+PASS  Outcomes vs B6 (noiv, span): patients, summary by test and sex, left out: {"n":12,"ids":["pam-004","pam-005","pam-006","pam-008","pam-009","pam-014","pam-015","pam-016","pam-017","pam-025","pam-027","pam-038"],"summary":{"718-7":{"f
+PASS  Outcomes vs B6 (all, anchor): patients, summary by test and sex, left out: {"n":41,"ids":["pam-001","pam-002","pam-003","pam-004","pam-005","pam-006","pam-007","pam-008","pam-009","pam-010","pam-011","pam-012","pam-013","pam-014","pa
+PASS  Outcomes vs B6 (all, span): patients, summary by test and sex, left out: {"n":41,"ids":["pam-001","pam-002","pam-003","pam-004","pam-005","pam-006","pam-007","pam-008","pam-009","pam-010","pam-011","pam-012","pam-013","pam-014","pa
+PASS  Demographics vs B7: patients, sex, age bands, postcodes, median age: {"n":40,"sex":{"female":20,"male":20,"other":0,"unknown":0},"bands":{"female":[5,4,5,2,4],"male":[5,8,5,2,0],"other":[0,0,0,0,0],"unknown":[0,0,0,0,0]},"postc
+
+# 2. Filtered: each tab vs numbers recomputed from plain FHIR searches (no shared code); Demographics also vs B7
+
+## directorate=surgical  (cohort: 23 patients)
+PASS  [directorate=surgical] Headline: referred, managed, cleared, education: {"referred":"23","managed":"4","cleared":"19","edu":"0"}
+PASS  [directorate=surgical] Referrals: referrals per quarter: {"2025–26 Q1":6,"2025–26 Q2":7,"2025–26 Q3":4,"2025–26 Q4":1,"2026–27 Q1":5}
+PASS  [directorate=surgical] Referrals: waitlisted per quarter: {"2025–26 Q1":6,"2025–26 Q2":5,"2025–26 Q3":4,"2025–26 Q4":1,"2026–27 Q1":5}
+PASS  [directorate=surgical] Referrals: referrals by category: {"Category 1":8,"Category 2":9,"Category 3":6}
+PASS  [directorate=surgical] Profile: referrals, by unit, by source: {"n":23,"unit":{"Colorectal":7,"Orthopaedics":6,"Urology":10},"source":{"Anaesthetist":4,"General practitioner":2,"Pre-admission clinic":7,"Surgeon":10}}
+PASS  [directorate=surgical] Outcomes: patients and paired Hb per group (anchor method): {"iv":{"patients":16,"pairedHb":13},"noiv":{"patients":7,"pairedHb":3},"all":{"patients":23,"pairedHb":16}}
+PASS  [directorate=surgical] Demographics: patients: 23
+PASS  [directorate=surgical] Demographics vs B7 with the same filters: {"n":23,"sex":{"female":8,"male":15,"other":0,"unknown":0},"bands":{"female":[2,1,3,1,1],"male":[4,6,3,2,0],"other":[0,0,0,0,0],"unknown":[0,0,0,0,0]},"postco
+
+## category=2&source=surgeon  (cohort: 10 patients)
+PASS  [category=2&source=surgeon] Headline: referred, managed, cleared, education: {"referred":"10","managed":"1","cleared":"9","edu":"0"}
+PASS  [category=2&source=surgeon] Referrals: referrals per quarter: {"2025–26 Q1":1,"2025–26 Q2":1,"2025–26 Q3":5,"2026–27 Q1":3}
+PASS  [category=2&source=surgeon] Referrals: waitlisted per quarter: {"2025–26 Q1":3,"2025–26 Q2":4,"2025–26 Q3":4,"2025–26 Q4":3,"2026–27 Q1":5}
+PASS  [category=2&source=surgeon] Referrals: referrals by category: {"Category 2":10}
+PASS  [category=2&source=surgeon] Profile: referrals, by unit, by source: {"n":10,"unit":{"Cardiothoracic":4,"Gynaecology":2,"Orthopaedics":3,"Urology":1},"source":{"Surgeon":10}}
+PASS  [category=2&source=surgeon] Outcomes: patients and paired Hb per group (anchor method): {"iv":{"patients":7,"pairedHb":7},"noiv":{"patients":3,"pairedHb":0},"all":{"patients":10,"pairedHb":7}}
+PASS  [category=2&source=surgeon] Demographics: patients: 10
+PASS  [category=2&source=surgeon] Demographics vs B7 with the same filters: {"n":10,"sex":{"female":5,"male":5,"other":0,"unknown":0},"bands":{"female":[2,0,1,1,1],"male":[1,2,2,0,0],"other":[0,0,0,0,0],"unknown":[0,0,0,0,0]},"postcod
+
+## from=2025-07-01&to=2026-06-30  (cohort: 27 patients)
+PASS  [from=2025-07-01&to=2026-06-30] Headline: referred, managed, cleared, education: {"referred":"27","managed":"0","cleared":"27","edu":"0"}
+PASS  [from=2025-07-01&to=2026-06-30] Referrals: referrals per quarter: {"2025–26 Q1":9,"2025–26 Q2":8,"2025–26 Q3":9,"2025–26 Q4":1}
+PASS  [from=2025-07-01&to=2026-06-30] Referrals: waitlisted per quarter: {"2025–26 Q1":9,"2025–26 Q2":8,"2025–26 Q3":6,"2025–26 Q4":3}
+PASS  [from=2025-07-01&to=2026-06-30] Referrals: referrals by category: {"Category 1":11,"Category 2":11,"Category 3":5}
+PASS  [from=2025-07-01&to=2026-06-30] Profile: referrals, by unit, by source: {"n":27,"unit":{"Cardiothoracic":5,"Colorectal":5,"Gynaecology":4,"Orthopaedics":4,"Urology":9},"source":{"Anaesthetist":2,"General practitioner":1,"Pre-admis
+PASS  [from=2025-07-01&to=2026-06-30] Outcomes: patients and paired Hb per group (anchor method): {"iv":{"patients":17,"pairedHb":17},"noiv":{"patients":10,"pairedHb":3},"all":{"patients":27,"pairedHb":20}}
+PASS  [from=2025-07-01&to=2026-06-30] Demographics: patients: 27
+PASS  [from=2025-07-01&to=2026-06-30] Demographics vs B7 with the same filters: {"n":27,"sex":{"female":11,"male":16,"other":0,"unknown":0},"bands":{"female":[3,1,4,1,2],"male":[4,6,4,2,0],"other":[0,0,0,0,0],"unknown":[0,0,0,0,0]},"postc
+
+## unit=pam-unit-gynaecology&from=2026-07-01&to=2026-12-09  (cohort: 6 patients)
+PASS  [unit=pam-unit-gynaecology&from=2026-07-01&to=2026-12-09] Headline: referred, managed, cleared, education: {"referred":"6","managed":"3","cleared":"3","edu":"0"}
+PASS  [unit=pam-unit-gynaecology&from=2026-07-01&to=2026-12-09] Referrals: referrals per quarter: {"2026–27 Q1":5,"2026–27 Q2":1}
+PASS  [unit=pam-unit-gynaecology&from=2026-07-01&to=2026-12-09] Referrals: waitlisted per quarter: {"2026–27 Q1":4}
+PASS  [unit=pam-unit-gynaecology&from=2026-07-01&to=2026-12-09] Referrals: referrals by category: {"Category 1":2,"Category 2":3,"Category 3":1}
+PASS  [unit=pam-unit-gynaecology&from=2026-07-01&to=2026-12-09] Profile: referrals, by unit, by source: {"n":6,"unit":{"Gynaecology":6},"source":{"Anaesthetist":1,"Pre-admission clinic":1,"Surgeon":4}}
+PASS  [unit=pam-unit-gynaecology&from=2026-07-01&to=2026-12-09] Outcomes: patients and paired Hb per group (anchor method): {"iv":{"patients":6,"pairedHb":3},"noiv":{"patients":0,"pairedHb":0},"all":{"patients":6,"pairedHb":3}}
+PASS  [unit=pam-unit-gynaecology&from=2026-07-01&to=2026-12-09] Demographics: patients: 6
+PASS  [unit=pam-unit-gynaecology&from=2026-07-01&to=2026-12-09] Demographics vs B7 with the same filters: {"n":6,"sex":{"female":6,"male":0,"other":0,"unknown":0},"bands":{"female":[1,2,1,1,1],"male":[0,0,0,0,0],"other":[0,0,0,0,0],"unknown":[0,0,0,0,0]},"postcode
+
+# 3. URL state, caching, SMART launch
+PASS  reload keeps the filters and the tab: {"tab":"profile","hash":"#tab=profile","category":"2","source":"surgeon","visible":["panel-profile"]}
+PASS  a filter change keeps #tab and puts the filter in the query: ["#tab=profile","surgical"]
+PASS  no FHIR URL fetched twice across tab switches and filter changes (12 requests): []
+PASS  tab switches and filter changes never reload the page: 0
+PASS  SMART: one authorize request, one token request: [1,1]
+PASS  SMART: requested scope (v1, with launch): "launch openid fhirUser online_access user/*.read"
+PASS  SMART: client id from config.js, redirect to the app folder: ["PUT-YOUR-CLIENT-ID-HERE","/pam-service-dashboard/"]
+PASS  SMART: numbers read through the launch equal the open endpoint: {"referred":"40","managed":"8","cleared":"32","days":"36","daysActive":"80","edu":"0","eduMonth":"0.0"}
+PASS  SMART: no further authorize after tab switches and a reload: [1,1]
+PASS  SMART: header shows the server and the user: true
+PASS  no JS errors or console errors on any page: []
+
+ALL PASS
