@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blood management nurse</title>
+<link rel="icon" href="data:,">
+<script src="https://cdn.jsdelivr.net/npm/fhirclient@2.6.3/build/fhir-client.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/4.1.2/plotly-cartesian.min.js"></script>
+<!-- Decision rules shared with the B1 reference solution (site layout: /nurse/ next to /solutions/) -->
+<script src="../solutions/B1-patient-summary/logic.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Blood management nurse</h1>
+  <span class="src" id="app-source">Connecting…</span>
+</header>
+<main>
+  <div id="app-message"></div>
+
+  <!-- View 1: worklist (from solutions/B2-worklist) -->
+  <section id="view-worklist" aria-labelledby="wl-title" hidden>
+    <h2 id="wl-title" tabindex="-1" style="font-size: 18px; margin: 0 0 12px; outline: none;">Worklist: patients being managed (PAM 6)</h2>
+    <div class="bar">
+      <label>Care manager <select id="wl-manager"><option value="">All</option></select></label>
+      <label>Show
+        <select id="wl-show">
+          <option value="all">All being managed</option>
+          <option value="due">Follow-up overdue or due within 7 days</option>
+        </select>
+      </label>
+      <label>Sort by
+        <select id="wl-sort">
+          <option value="surgery">Surgery date</option>
+          <option value="due">Follow-up due</option>
+        </select>
+      </label>
+      <label>Today <input type="date" id="wl-today"></label>
+      <span id="wl-status" class="status">Loading…</span>
+    </div>
+
+    <div class="tiles">
+      <div class="tile"><div class="n" id="wl-t-managed">–</div><div class="l">Being managed (active episodes)</div></div>
+      <div class="tile"><div class="n" id="wl-t-overdue">–</div><div class="l">Follow-ups overdue</div></div>
+      <div class="tile"><div class="n" id="wl-t-soon">–</div><div class="l">Follow-ups due in the next 7 days</div></div>
+      <div class="tile"><div class="n" id="wl-t-surgery">–</div><div class="l">Surgery within 14 days</div></div>
+      <div class="tile"><div class="n" id="wl-t-noplan">–</div><div class="l">Being managed, no open follow-up</div></div>
+    </div>
+
+    <div class="card">
+      <h2>Patients being managed</h2>
+      <p class="sub">Active PAM EpisodeOfCare, soonest surgery first, with each patient's open follow-up Task. Select a patient to open their summary.</p>
+      <div class="scroll"><table id="wl-worklist" class="linked"></table></div>
+    </div>
+
+    <div class="card" id="wl-orphans-card" hidden>
+      <h2>Other open follow-ups</h2>
+      <p class="sub">Open Tasks not attached to an episode in the list above (e.g. the episode has been closed).</p>
+      <div class="scroll"><table id="wl-orphans" class="linked"></table></div>
+    </div>
+
+    <details>
+      <summary>How the list is derived from FHIR</summary>
+      <pre id="wl-query"></pre>
+      <ul class="note">
+        <li><b>Being managed (PAM 6):</b> EpisodeOfCare with <code>status=active</code> and type <code>episode-type|pam</code>.
+          Patient, care manager (Practitioner) and the referral ServiceRequest come back via <code>_include</code>.
+          "Days with team" = today − <code>period.start</code>.</li>
+        <li><b>Surgery:</b> the waitlist ServiceRequest (category system <code>elective-category</code>) that the referral points to with
+          <code>supportingInfo</code>; if there is none, the patient's active waitlist entry. Date from <code>occurrenceDateTime</code>
+          (or <code>occurrencePeriod.start</code>); procedure from <code>code</code>; unit from the <code>performer</code> Organization;
+          category from <code>category</code>.</li>
+        <li><b>Follow-ups:</b> Tasks with an open status (requested, received, accepted, ready, in-progress, on-hold), matched to an
+          episode by <code>focus</code> (EpisodeOfCare), else by <code>for</code> (Patient). Due date = <code>restriction.period.end</code>
+          (what the synthetic data uses), else <code>executionPeriod.end</code> (what the draft mapping suggests). Overdue = due before today;
+          due soon = within 7 days.</li>
+        <li><b>Latest Hb / ferritin:</b> most recent Observation (LOINC 718-7 / 2276-4) per patient; flagged when below
+          120/130 g/L (F/M) or 100 µg/L.</li>
+        <li>"Today" defaults to the browser's date; set it (or <code>?today=YYYY-MM-DD</code>) to replay the synthetic data as of
+          6 Oct 2026, the date it was generated for. The patient summary uses the same date.</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- View 2: patient summary (from solutions/B1-patient-summary) -->
+  <section id="view-patient" aria-labelledby="pt-who" data-back="Worklist" hidden></section>
+</main>
+<script src="common.js"></script>
+<script src="worklist.js"></script>
+<script src="summary.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

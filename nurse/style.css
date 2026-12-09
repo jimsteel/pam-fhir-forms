@@ -1,0 +1,70 @@
+/* Shared by apps/nurse and apps/gp-practice: the navy/teal palette and layout of solutions/B1 and B2. */
+:root {
+  --navy: #0A2033; --teal: #00738F; --orange: #B9531A; --red: #B00020; --green: #2E7D32; --amber: #8A6100;
+  --bg: #F6F8F9; --card: #FFFFFF; --text: #0A2033; --muted: #5B6B78; --line: #DCE3E8;
+  --critical: #B00020; --warning: #8A5A00; --warning-bg: #FFF4D6; --critical-bg: #FDE7EA;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+header { background: var(--navy); color: #F2F6F8; padding: 16px 24px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; }
+header h1 { font-size: 20px; margin: 0; font-weight: 600; }
+header .src { font-size: 13px; color: #C7D3DC; word-break: break-all; }
+main { padding: 20px 24px 40px; max-width: 1400px; margin: 0 auto; }
+a { color: var(--teal); }
+.bar { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-bottom: 16px; }
+label { font-size: 14px; color: var(--muted); }
+select, input { font: inherit; padding: 4px 8px; margin-left: 6px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.tile, .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; min-width: 0; }
+.tile .n { font-size: 26px; font-weight: 600; }
+.tile .l { font-size: 13px; color: var(--muted); }
+.card { margin-bottom: 16px; }
+.card h2 { font-size: 16px; margin: 4px 0 0; }
+.card .sub { font-size: 13px; color: var(--muted); margin: 2px 0 8px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+td.num { text-align: right; white-space: nowrap; }
+.note { font-size: 12px; color: var(--muted); }
+.badge { display: inline-block; font-size: 12px; padding: 1px 6px; border-radius: 4px; white-space: nowrap; font-weight: 600; }
+.badge.overdue { background: var(--critical-bg); color: var(--critical); }
+.badge.soon { background: var(--warning-bg); color: var(--warning); }
+.badge.ok { background: #E8F1F4; color: var(--muted); font-weight: 500; }
+.low { color: var(--critical); font-weight: 600; }
+details { margin-top: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px 16px; }
+summary { cursor: pointer; font-weight: 600; }
+pre { background: var(--navy); color: #E1F1F5; padding: 12px; border-radius: 6px; overflow-x: auto; font-size: 13px; white-space: pre-wrap; word-break: break-all; }
+.status { font-size: 14px; color: var(--muted); }
+.status.error, .error { color: var(--critical); }
+.error { white-space: pre-wrap; }
+
+/* Worklist rows open the patient's summary (the name is the link; the whole row is clickable too) */
+table.linked tr[data-patient] { cursor: pointer; }
+table.linked tr[data-patient]:hover { background: #EEF4F7; }
+table.linked a { color: var(--text); text-decoration: underline; text-decoration-color: var(--teal); text-underline-offset: 2px; }
+
+/* Patient summary (B1's layout) */
+.back { display: inline-block; font-size: 15px; font-weight: 600; margin-bottom: 8px; text-decoration: none; }
+.back:hover, .back:focus { text-decoration: underline; }
+#pt-who { font-size: 18px; font-weight: 600; margin: 0 0 12px; }
+#view-patient { max-width: 1200px; margin: 0 auto; }
+#view-patient .tiles { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+#view-patient .tile .n { color: var(--teal); margin: 2px 0; }
+#view-patient .tile .d { font-size: 14px; }
+#view-patient .card h2 { margin: 4px 0 2px; }
+#view-patient .sub { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+#view-patient table { font-size: 14px; }
+#view-patient th { font-size: 13px; white-space: normal; }
+#pt-other th { width: 32%; }
+.tone { display: inline-block; font-size: 13px; font-weight: 600; padding: 2px 8px; border-radius: 10px; border: 1px solid currentColor; }
+.tone.serious { color: var(--red); } .tone.warning { color: var(--amber); } .tone.good { color: var(--green); } .tone.unknown { color: var(--muted); }
+.charts, .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; margin-bottom: 16px; }
+.charts .card, .grid2 .card { margin-bottom: 0; }
+.chart { height: 300px; }
+.flag { color: var(--red); font-weight: 600; }
+.muted { color: var(--muted); font-size: 13px; }
+@media (max-width: 520px) { main { padding: 16px; } header { padding: 16px; } .charts, .grid2 { grid-template-columns: 1fr; } }
+/* Who owns a follow-up Task ("· Dr Nadia Okafor (GP)") */
+.owner { color: var(--muted); }
+.owner .who-gp { font-weight: 600; color: var(--text); }

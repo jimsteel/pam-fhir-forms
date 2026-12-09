@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAM Service Dashboard</title>
+<link rel="icon" href="data:,">
+<script src="https://cdn.jsdelivr.net/npm/fhirclient@2.6.3/build/fhir-client.min.js"></script>
+<!-- Full Plotly bundle: the demographics map needs scattermap (MapLibre + CARTO basemap tiles, no API key) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/4.1.2/plotly.min.js"></script>
+<!-- Shared code from the reference solutions (published side by side on GitHub Pages: /pam-fhir-forms/solutions/) -->
+<script src="../solutions/B8-filters/pam-filters.js"></script>
+<script src="../solutions/B3-kpi-tiles/calc.js"></script>
+<script src="../solutions/B5-referral-profile/calc.js"></script>
+<script src="../solutions/B7-demographics/qld-postcode-centroids.js"></script>
+<script src="config.js"></script>
+<style>
+  :root {
+    --navy: #0A2033; --teal: #00738F; --orange: #B9531A;
+    --bg: #F6F8F9; --card: #FFFFFF; --text: #0A2033; --muted: #5B6B78; --line: #DCE3E8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+  header { background: var(--navy); color: #F2F6F8; padding: 16px 24px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; }
+  header h1 { font-size: 20px; margin: 0; font-weight: 600; }
+  header .src { font-size: 13px; color: #C7D3DC; word-break: break-all; }
+  main { padding: 16px 24px 40px; max-width: 1280px; margin: 0 auto; }
+  /* Shared filter bar (B8) */
+  .pam-filters { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin-bottom: 6px; }
+  .pam-filters label { font-size: 14px; color: var(--muted); }
+  .pam-filters select, .pam-filters input { font: inherit; padding: 4px 8px; margin-left: 4px; }
+  #summary { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+  /* Tabs */
+  [role="tablist"] { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 2px solid var(--line); margin-bottom: 16px; }
+  [role="tab"] { font: inherit; font-size: 15px; background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -2px;
+    padding: 8px 14px; color: var(--muted); cursor: pointer; }
+  [role="tab"][aria-selected="true"] { color: var(--navy); font-weight: 600; border-bottom-color: var(--teal); }
+  [role="tab"]:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+  .tabnote { font-size: 13px; color: var(--muted); background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--teal);
+    border-radius: 6px; padding: 6px 12px; margin: 0 0 14px; }
+  /* Shared view styles (from B3–B7) */
+  .bar { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-bottom: 16px; }
+  .bar label { font-size: 14px; color: var(--muted); }
+  .bar select { font: inherit; padding: 4px 8px; margin-left: 6px; }
+  h2.group { font-size: 14px; color: var(--muted); font-weight: 600; margin: 8px 0 8px; text-transform: uppercase; letter-spacing: .03em; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .tile { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; }
+  .tile .n { font-size: 28px; font-weight: 600; color: var(--text); }
+  .tiles.kpi .tile .n { font-size: 32px; color: var(--teal); }
+  .tile .l { font-size: 14px; color: var(--text); }
+  .tile .s { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; min-width: 0; }
+  .card.wide { grid-column: 1 / -1; }
+  .card h2 { font-size: 16px; margin: 4px 0 0; }
+  .card .sub { font-size: 13px; color: var(--muted); margin: 2px 0 8px; }
+  .chart { height: 320px; }
+  .map-wrap { display: grid; grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr); gap: 16px; }
+  .map { height: 460px; }
+  .attr { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .note { font-size: 13px; color: var(--muted); }
+  .warn { font-size: 13px; color: var(--orange); margin: 6px 0 0; }
+  details { margin-top: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px 16px; }
+  summary { cursor: pointer; font-weight: 600; }
+  pre { background: var(--navy); color: #E1F1F5; padding: 12px; border-radius: 6px; overflow-x: auto; font-size: 13px; white-space: pre-wrap; word-break: break-all; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; margin-top: 8px; }
+  th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.num th, table.num td { text-align: right; white-space: nowrap; }
+  table.num th:first-child, table.num td:first-child, table.num .l { text-align: left; }
+  tr.total td { font-weight: 600; }
+  .status { font-size: 14px; color: var(--muted); }
+  .status.error { color: #B00020; }
+  .status.error::before { content: "Error: "; font-weight: 600; }
+  @media (max-width: 760px) { main { padding: 16px; } header { padding: 16px; } .charts { grid-template-columns: 1fr; } .map-wrap { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Preoperative anaemia service dashboard</h1>
+  <span class="src" id="source">Connecting…</span>
+</header>
+<main>
+  <div id="filters" aria-label="Filters" role="group"></div>
+  <p id="summary"></p>
+  <p class="status" id="app-status" role="status"></p>
+
+  <div role="tablist" aria-label="Dashboard views" id="tabs"></div>
+  <div id="panels"></div>
+</main>
+
+<!-- One file per tab; each registers itself in PSD.views (app.js) -->
+<script src="app.js"></script>
+<script src="views/headline.js"></script>
+<script src="views/referrals.js"></script>
+<script src="views/profile.js"></script>
+<script src="views/outcomes.js"></script>
+<script src="views/demographics.js"></script>
+<script>PSD.start();</script>
+</body>
+</html>

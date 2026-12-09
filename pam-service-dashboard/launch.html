@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>PAM service dashboard — launching</title>
+<link rel="icon" href="data:,">
+<script src="https://cdn.jsdelivr.net/npm/fhirclient@2.6.3/build/fhir-client.min.js"></script>
+<script src="config.js"></script></head>
+<body>
+<p>Launching…</p>
+<script>
+  // Register with launch URI .../pam-service-dashboard/launch.html and redirect URI .../pam-service-dashboard/ (see README)
+  FHIR.oauth2.authorize({
+    clientId: window.SMART_CONFIG.clientId,
+    // A population view: user-level read access (SMART v1 scopes for Meld); 'launch' only for an EHR launch
+    scope: (new URLSearchParams(location.search).has('launch') ? 'launch ' : '') + window.SMART_CONFIG.scope,
+    redirectUri: './',
+  });
+</script>
+</body>
+</html>
